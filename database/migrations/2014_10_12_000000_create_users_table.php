@@ -17,9 +17,16 @@ class CreateUsersTable extends Migration
             $table->id();
             $table->string('name');
             $table->string('email')->unique();
-            $table->timestamp('email_verified_at')->nullable();
-            $table->string('password');
+            $table->string('password');            
+            $table->tinyInteger('rule');
+            $table->datetime('last_login_at')->nullable();
+            $table->string('last_login_ip')->nullable();
+            $table->string('jabatan')->nullable();
+            $table->tinyInteger('status')->default(1);
+            $table->string('foto')->nullable();
             $table->rememberToken();
+            $table->string('created_by');
+            $table->string('updated_by');
             $table->timestamps();
         });
     }

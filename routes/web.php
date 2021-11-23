@@ -1,7 +1,8 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\UserController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -19,4 +20,8 @@ Route::get('/', function () {
 
 Auth::routes();
 
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+Route::get('home', [HomeController::class, 'index'])->name('home');
+Route::post('store_change_password', [HomeController::class, 'store_change_password'])->name('store_change_password');
+Route::post('store_change_profile', [HomeController::class, 'store_change_profile'])->name('store_change_profile');
+Route::resource('/setting/user', UserController::class);
+Route::get('/table/user', [UserController::class, 'dataTable'])->name('table.user');

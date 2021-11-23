@@ -1,0 +1,244 @@
+</div>
+<!-- /.content-header -->
+</div>
+</div>
+<!-- ./wrapper -->
+<div id="modal_upload2" class="modal fade" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-primary">
+                <h6 class="modal-title">Change Password</h6>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-change">
+                {!! Form::open(['route' => 'store_change_password', 'id' => 'change-password', 'files'  => true]) !!}
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="form-group form-float">
+                        {!! Html::decode(Form::label('old_password', 'Old Password <span class="text-danger2">*</span>', ['class' => 'form-label'])) !!}
+                        {!! Form::password('old_password', ['class' => 'form-control vld', 'id' => 'old_password','placeholder' => 'Old Password', 'required' => 'required']) !!}
+                    </div>
+                    <div class="form-group form-float">
+                        {!! Html::decode(Form::label('new_password', 'New Password <span class="text-danger2">*</span>', ['class' => 'form-label'])) !!}
+                        {!! Form::password('new_password', ['class' => 'form-control vld', 'id' => 'new_password','placeholder' => 'New Password']) !!}                                
+                    </div>
+                    <div class="form-group form-float">
+                        {!! Html::decode(Form::label('confirm_password', 'New Password (confirm) <span class="text-danger2">*</span>', ['class' => 'form-label'])) !!}
+                        {!! Form::password('confirm_password', ['class' => 'form-control vld', 'id' => 'confirm_password','placeholder' => 'New Password (confirm)']) !!}                                
+                    </div>     
+                </div>
+                
+            </div>                       
+            </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-link" data-dismiss="modal">Close</button>
+                    <button type="submit" id="submitForm" class="btn bg-primary">Save</button>
+                </div>
+                {!! Form::close() !!}
+        </div>
+    </div>
+</div>
+
+<div id="modal_upload3" class="modal fade" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-primary">
+                <h6 class="modal-title">Change Profile</h6>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-change">
+                {!! Form::open(['route' => 'store_change_password', 'id' => 'change-password', 'files'  => true]) !!}
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="form-group">
+                      <label for="exampleInputFile">Foto </label>
+                        <div class="input-group">
+                          <input type="file" id="foto" name="foto" class="dropify"
+                          @if(Auth::user()->foto !="") 
+                            value="{{Auth::user()->foto}}"
+                            data-default-file="{{ asset('storage/foto/'.Auth::user()->foto) }}"
+                          @endif
+                            data-default-file="{{ asset('storage/foto/user.jpeg') }}"
+                          />
+                        </div>
+                    </div>
+                  </div>
+                <div class="col-md-12">
+                    <div class="form-group form-float">
+                        {!! Html::decode(Form::label('name', 'Nama <span class="text-danger2">*</span>')) !!}
+                        {!! Form::text('name', null, ['class' => 'form-control vld', 'id' => 'name', 'placeholder' => 'Nama', 'required' => 'required']) !!}
+                    </div>
+                    <div class="form-group form-float">
+                        {!! Html::decode(Form::label('jabatan', 'Jabatan <span class="text-danger2">*</span>')) !!}
+                        {!! Form::text('jabatan', null, ['class' => 'form-control vld', 'id' => 'jabatan', 'placeholder' => 'Jabatan']) !!}                               
+                    </div>    
+                </div>                
+            </div>                       
+            </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-link" data-dismiss="modal">Close</button>
+                    <button type="submit" id="submitForm2" class="btn bg-primary">Save</button>
+                </div>
+                {!! Form::close() !!}
+        </div>
+    </div>
+</div>
+<!-- REQUIRED SCRIPTS -->
+<!-- Bootstrap 4 -->
+<script src="/../js/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="/../js/dropify/dist/js/dropify.min.js"></script>
+<!-- AdminLTE App -->
+<script src="/../js/adminlte.min.js"></script>
+<script src="/../js/sweetalert/sweetalert.min.js"></script>
+<script src="/../js/custom.js"></script>
+@stack('scripts')
+ <!-- end modal change password -->
+ <script type="text/javascript">
+    $("#a_change_password").on("click", function(){
+        event.preventDefault()
+        var me  = $(this),
+            title = me.attr('title'),
+            size  = me.attr('size');
+            $('#modal-title').text(title);
+            $('.modal-dialog').removeClass('modal-full').addClass(size);
+        var form = $('.modal-body form');
+            form.trigger('reset'),
+            form.find('.text-danger').remove(),
+            form.find('.vld').removeClass('border-danger');
+        $('#modal_upload2').modal('show');
+    });
+        $('#submitForm').click(function (event) {
+        event.preventDefault();
+        var form = $('.modal-body form');
+        form.find('.text-danger').remove();
+        form.find('.vld').removeClass('border-danger');
+        
+        var data = new FormData(this.form);
+        
+            $.ajax({
+                headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+                url : '/store_change_password',
+                method : 'POST',
+                data : data,
+                processData: false,
+                contentType: false,
+                success: function (response) {
+                    form.trigger('reset');
+                    $('#modal_upload2').modal('hide');
+                    $('#defaultModal').modal('hide');
+                    swal({html:true, title: "Success!", text: "Password berhasil dirubah! <br><br><b>Anda harus login dengan password yang baru!</b> ", type: "success"},
+                        function(){ 
+                            location.reload();
+                        }
+                    );
+                },
+                error : function (xhr) {
+                    var res = xhr.responseJSON;
+                    if ($.isEmptyObject(res) == false) {
+                        $.each(res.errors, function (key, value) {
+                            $('#' + key)
+                            .closest('.vld')
+                            .addClass('border-danger')
+                            .after('<span class="form-text text-danger">' + value + '</span>')
+                        })
+                    }
+                }
+            })
+        });
+
+        $("#a_change_profile").on("click", function(){
+            event.preventDefault()
+            var me  = $(this),
+                title = me.attr('title'),
+                size  = me.attr('size');
+                $('#modal-title').text(title);
+                $('.modal-dialog').removeClass('modal-full').addClass(size);
+            var form = $('.modal-body form');
+                form.trigger('reset'),
+                form.find('.text-danger').remove(),
+                form.find('.vld').removeClass('border-danger');
+            $('#modal_upload3').modal('show');
+        });
+            $('#submitForm2').click(function (event) {
+            event.preventDefault();
+            var form = $('.modal-body form');
+            form.find('.text-danger').remove();
+            form.find('.vld').removeClass('border-danger');
+            
+            var data = new FormData(this.form);
+            var files = $('.dropify')[0].files[0];
+            data.append('file',files);
+                $.ajax({
+                    headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+                    url : '/store_change_profile',
+                    method : 'POST',
+                    data : data,
+                    processData: false,
+                    contentType: false,
+                    success: function (response) {
+                        form.trigger('reset');
+                        $('#modal_upload3').modal('hide');
+                        $('#defaultModal2').modal('hide');
+                        swal({html:true, title: "Success!", text: "Profile berhasil dirubah! ", type: "success"},
+                            function(){ 
+                                location.reload();
+                            }
+                        );
+                    },
+                    error : function (xhr) {
+                        var res = xhr.responseJSON;
+                        if ($.isEmptyObject(res) == false) {
+                            $.each(res.errors, function (key, value) {
+                                $('#' + key)
+                                .closest('.vld')
+                                .addClass('border-danger')
+                                .after('<span class="form-text text-danger">' + value + '</span>')
+                            })
+                        }
+                    }
+                })
+            });
+
+        $(document).ready(function(){
+            // Basic
+            $('.dropify').dropify();
+
+            // Translated
+            $('.dropify-fr').dropify({
+                messages: {
+                    default: 'Glissez-déposez un fichier ici ou cliquez',
+                    replace: 'Glissez-déposez un fichier ou cliquez pour remplacer',
+                    remove:  'Supprimer',
+                    error:   'Désolé, le fichier trop volumineux'
+                }
+            });
+
+            // Used events
+            var drEvent = $('#input-file-events').dropify();
+
+            drEvent.on('dropify.beforeClear', function(event, element){
+                return confirm("Do you really want to delete \"" + element.file.name + "\" ?");
+            });
+
+            drEvent.on('dropify.afterClear', function(event, element){
+                alert('File deleted');
+            });
+
+            drEvent.on('dropify.errors', function(event, element){
+                console.log('Has Errors');
+            });
+
+            var drDestroy = $('#input-file-to-destroy').dropify();
+            drDestroy = drDestroy.data('dropify')
+            $('#toggleDropify').on('click', function(e){
+                e.preventDefault();
+                if (drDestroy.isDropified()) {
+                    drDestroy.destroy();
+                } else {
+                    drDestroy.init();
+                }
+            })
+        });
+  </script>
+</body>
+</html>
