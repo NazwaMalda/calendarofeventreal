@@ -94,6 +94,7 @@
 @stack('scripts')
  <!-- end modal change password -->
  <script type="text/javascript">
+    var isClickNavBar = false;
     $("#a_change_password").on("click", function(){
         event.preventDefault()
         var me  = $(this),
@@ -145,6 +146,68 @@
                 }
             })
         });
+
+        $("#nav-bars").on("click",function(){
+            console.log('nav bar click');
+            var w = document.getElementById('body').offsetWidth;
+            var imgLogo = document.getElementById('img-logo');
+            var txtLogo = document.getElementById('txt-logo');
+            var isShow = imgLogo.style.display;
+            isClickNavBar = !isClickNavBar;
+            console.log('ini width sidebar ',txtLogo.style.display);
+            if(w > 700){
+                if(isShow === 'block' ){
+                    imgLogo.style.display = "none";
+                    txtLogo.style.display = "block";
+                }else{
+                    imgLogo.style.display = "block";
+                    txtLogo.style.display = "none";
+                }
+            }else{
+                imgLogo.style.display = "block";
+                txtLogo.style.display = "none";
+            }
+            console.log('ini width sidebar ',w);
+        });
+
+        function hoverNav(event){
+            var w = document.getElementById('main-sidebar').offsetWidth;
+            var wBody = document.getElementById('body').offsetWidth;
+            var imgLogo = document.getElementById('img-logo');
+            var txtLogo = document.getElementById('txt-logo');
+            if(wBody > 700){
+                if(event.screenX < 80 ){
+                    imgLogo.style.display = "block";
+                    txtLogo.style.display = "none";
+                }else{
+                    console.log('ini hover clik ',isClickNavBar );
+                    if(isClickNavBar && event.screenX > 80 ){
+                        imgLogo.style.display = "none";
+                        txtLogo.style.display = "block";
+                    }else{
+                        imgLogo.style.display = "block";
+                        txtLogo.style.display = "none";
+                    }
+                    
+                }
+            }else{
+                imgLogo.style.display = "block";
+                txtLogo.style.display = "none";
+            }
+            console.log('ini hover clik ',isClickNavBar );
+            console.log('ini hover ',wBody);
+            console.log('ini hover event ',event.screenX);
+
+            // var isShow = imgLogo.style.display;
+            // console.log('ini width sidebar ',txtLogo.style.display);
+            // if(isShow === 'block' ){
+            //     imgLogo.style.display = "none";
+            //     txtLogo.style.display = "block";
+            // }else{
+            //     imgLogo.style.display = "block";
+            //     txtLogo.style.display = "none";
+            // }
+        }
 
         $("#a_change_profile").on("click", function(){
             event.preventDefault()

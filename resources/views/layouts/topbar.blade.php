@@ -30,15 +30,16 @@
     max-height: 150px;
     width: auto;
 }
+
 </style>
-<body class="hold-transition sidebar-mini">
-    <div class="wrapper">
+<body class="hold-transition sidebar-mini" id="body">
+    <div class="wrapper" onmouseover="hoverNav(event)">
       <!-- Navbar -->
       <nav class="main-header navbar navbar-expand navbar-dark navbar-dark">
         <!-- Left navbar links -->
         <ul class="navbar-nav">
           <li class="nav-item">
-            <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
+            <a class="nav-link" id="nav-bars" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
           </li>
           <li class="nav-item d-none d-sm-inline-block">
             <a href="index3.html" class="nav-link">Home</a>
@@ -97,16 +98,19 @@
       </nav>
       <!-- /.navbar -->
       <!-- Main Sidebar Container -->
-      <aside class="main-sidebar side-grey elevation-4">
+      <aside id="main-sidebar" class="main-sidebar side-grey elevation-4" >
         <!-- Brand Logo -->
-        <a href="/home" class="brand-link-custom">
-          <img src="{{ asset('storage/icons/lspabi_new.png') }}" alt="lspabi logo kecil" class="brand-custom" style="opacity: .8">
-        </a>             
+        <a id="txt-logo" style="display:none;text-align:center;padding:15px 0px 15px 0px" href="/home">
+          <b style="opacity: .8">LSPABI</b>
+        </a>   
+        <a style="display:block" id="img-logo" href="/home" class="brand-link-custom">
+          <img src="{{ asset('storage/icons/lspabi_new.png') }}" alt="lspabi logo kecil" class="brand-custom" style="opacity: .8;">
+        </a>      
         <!-- Sidebar -->
         <div class="sidebar">
           
           <!-- SidebarSearch Form -->
-          <div class="form-inline">
+          <!-- <div class="form-inline">
             <div class="input-group" data-widget="sidebar-search">
               <input class="form-control form-control-sidebar" type="search" placeholder="Search" aria-label="Search">
               <div class="input-group-append">
@@ -115,4 +119,4 @@
                 </button>
               </div>
             </div>
-          </div>
+          </div> -->
