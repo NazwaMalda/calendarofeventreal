@@ -101,7 +101,7 @@
       <aside id="main-sidebar" class="main-sidebar side-grey elevation-4" >
         <!-- Brand Logo -->
         <a id="txt-logo" style="display:none;text-align:center;padding:15px 0px 15px 0px" href="/home">
-          <b style="opacity: .8">LSPABI</b>
+          <b style="opacity: .8">LSP ABI</b>
         </a>   
         <a style="display:block" id="img-logo" href="/home" class="brand-link-custom">
           <img src="{{ asset('storage/icons/lspabi_new.png') }}" alt="lspabi logo kecil" class="brand-custom" style="opacity: .8;">

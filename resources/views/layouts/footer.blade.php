@@ -170,6 +170,17 @@
             console.log('ini width sidebar ',w);
         });
 
+        function onClickMenu(menu){
+            var x = document.getElementsByName("menu-item");
+            for(var i = 0; i < x.length; i++){
+                if(i === menu-1){
+                    document.getElementById('nav-'+menu).className = "nav-link active";
+                }else{
+                    x[i].className = "nav-link";
+                }
+            }
+        }
+
         function hoverNav(event){
             var w = document.getElementById('main-sidebar').offsetWidth;
             var wBody = document.getElementById('body').offsetWidth;
