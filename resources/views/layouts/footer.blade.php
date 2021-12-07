@@ -147,6 +147,17 @@
             })
         });
 
+        var itemFolderFile = document.getElementsByClassName("item-folder-file");
+        console.log('jml folder ',itemFolderFile.length)
+        for(var i=0; i<itemFolderFile.length;i++){
+            var itemName = itemFolderFile[i].getAttribute('name');
+            console.log('nama item',itemName);
+            var screening = itemName.match(/[.]/g)
+            console.log('screening ',itemName+"-"+screening);
+            screening != null ? itemFolderFile[i].innerHTML ="Ini File" : itemFolderFile[i].innerHTML = "ini Folder"
+        }
+        
+
         $("#nav-bars").on("click",function(){
             console.log('nav bar click');
             var w = document.getElementById('body').offsetWidth;

@@ -4,7 +4,6 @@
 @endsection
 @section('content')
 <div class="content-wrapper">
-
   <!-- Main content -->
   <div class="container">
     <div class="row">
