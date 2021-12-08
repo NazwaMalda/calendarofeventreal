@@ -22,7 +22,7 @@ Route::get('/', function () {
 Auth::routes();
 
 Route::get('home', [HomeController::class, 'index'])->name('home');
-Route::get('directory/{slug}', [DirectoryController::class,'index']);
+Route::get('directory', [DirectoryController::class,'index']);
 Route::post('store_change_password', [HomeController::class, 'store_change_password'])->name('store_change_password');
 Route::post('store_change_profile', [HomeController::class, 'store_change_profile'])->name('store_change_profile');
 Route::resource('/setting/user', UserController::class);

@@ -24,7 +24,8 @@ class DirectoryController extends Controller
         $menuSelected = $request->slug;
         $menus = menus::orderBy('sequence','asc')->get();
         $path = storage_path('app/'.$menuSelected);
-        $breadcum = str_replace('/',' > ',explode('app/',$path)[1]);
+        $breadcums = explode("app/",$path)[1];
+        $breadcum = str_replace("/"," > ",$breadcums);
         $scanFile = array_diff(scandir($path),array('.','..','.gitignore'));
  
         

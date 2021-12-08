@@ -192,6 +192,8 @@
             }
         }
 
+        
+
         function hoverNav(event){
             var w = document.getElementById('main-sidebar').offsetWidth;
             var wBody = document.getElementById('body').offsetWidth;
