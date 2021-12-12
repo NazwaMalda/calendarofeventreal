@@ -12,7 +12,15 @@
   <!-- Theme style -->
   <link rel="stylesheet" href="/../css/adminlte.min.css">
   <link href="/../js/sweetalert/sweetalert.css" rel="stylesheet"/>
+  
+  <link rel="stylesheet" href="/../js/dropify/dist/css/dropify.min.css">
+  <!-- DataTables -->
+  <link rel="stylesheet" href="/../css/datatables/datatables-bs4/css/dataTables.bootstrap4.min.css">
+  <link rel="stylesheet" href="/../css/datatables/datatables-responsive/css/responsive.bootstrap4.min.css">
+  <link rel="stylesheet" href="/../css/datatables/datatables-buttons/css/buttons.bootstrap4.min.css">
+  <!-- Select2 -->
+  <link rel="stylesheet" href="/../css/select2/css/select2.min.css">
+  <link rel="stylesheet" href="/../css/select2-bootstrap4-theme/select2-bootstrap4.min.css">
   <!-- jQuery -->
   <script src="/../js/jquery/jquery.min.js"></script>
-  <link rel="stylesheet" href="/../js/dropify/dist/css/dropify.min.css">
 </head>

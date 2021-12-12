@@ -20,26 +20,26 @@ Route::get('/', function () {
 });
 
 Auth::routes();
+Route::middleware('auth')->group(function () {
+    Route::get('home', [HomeController::class, 'index'])->name('home');
+    Route::get('directory/{slug}', [DirectoryController::class, 'index']);
+    Route::post('store_change_password', [HomeController::class, 'store_change_password'])->name('store_change_password');
+    Route::post('store_change_profile', [HomeController::class, 'store_change_profile'])->name('store_change_profile');
+    Route::resource('/setting/user', UserController::class);
+    Route::get('/table/user', [UserController::class, 'dataTable'])->name('table.user');
+    Route::get('storage/{filename}', function ($filename) {
+        $path = storage_path('public/' . $filename);
 
-Route::get('home', [HomeController::class, 'index'])->name('home');
-Route::get('directory/{slug}', [DirectoryController::class,'index']);
-Route::post('store_change_password', [HomeController::class, 'store_change_password'])->name('store_change_password');
-Route::post('store_change_profile', [HomeController::class, 'store_change_profile'])->name('store_change_profile');
-Route::resource('/setting/user', UserController::class);
-Route::get('/table/user', [UserController::class, 'dataTable'])->name('table.user');
-Route::get('storage/{filename}', function ($filename)
-{
-    $path = storage_path('public/' . $filename);
- 
-    if (!File::exists($path)) {
-        abort(404);
-    }
- 
-    $file = File::get($path);
-    $type = File::mimeType($path);
- 
-    $response = Response::make($file, 200);
-    $response->header("Content-Type", $type);
- 
-    return $response;
+        if (!File::exists($path)) {
+            abort(404);
+        }
+
+        $file = File::get($path);
+        $type = File::mimeType($path);
+
+        $response = Response::make($file, 200);
+        $response->header("Content-Type", $type);
+
+        return $response;
+    });
 });
