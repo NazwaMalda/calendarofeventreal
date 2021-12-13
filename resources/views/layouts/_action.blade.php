@@ -1,0 +1,2 @@
+<a href="{{ $url_edit }}" class="{{ $modal_edit }} edit btn btn-sm btn-warning" size="{{ $edit_size }}" title="Edit {{ $show }}"><i class="nav-icon far fa-edit"></i></a> 
+<a href="{{ $url_destroy }}" class="btn-delete btn btn-sm btn-danger" title="Hapus {{ $show }}"><i class="nav-icon far fa-trash-alt"></i></a>

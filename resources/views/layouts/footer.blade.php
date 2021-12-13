@@ -84,13 +84,30 @@
     </div>
 </div>
 <!-- REQUIRED SCRIPTS -->
+<!-- jQuery -->
+<script src="/../js/jquery/jquery.min.js"></script>
 <!-- Bootstrap 4 -->
 <script src="/../js/bootstrap/js/bootstrap.bundle.min.js"></script>
 <script src="/../js/dropify/dist/js/dropify.min.js"></script>
+<!-- DataTables  & Plugins -->
+<script src="/../css/datatables/datatables/jquery.dataTables.min.js"></script>
+<script src="/../css/datatables/datatables-bs4/js/dataTables.bootstrap4.min.js"></script>
+<script src="/../css/datatables/datatables-responsive/js/dataTables.responsive.min.js"></script>
+<script src="/../css/datatables/datatables-responsive/js/responsive.bootstrap4.min.js"></script>
+<script src="/../css/datatables/datatables-buttons/js/dataTables.buttons.min.js"></script>
+<script src="/../css/datatables/datatables-buttons/js/buttons.bootstrap4.min.js"></script>
+<script src="/../css/datatables/jszip/jszip.min.js"></script>
+<script src="/../css/datatables/pdfmake/pdfmake.min.js"></script>
+<script src="/../css/datatables/pdfmake/vfs_fonts.js"></script>
+<script src="/../css/datatables/datatables-buttons/js/buttons.html5.min.js"></script>
+<script src="/../css/datatables/datatables-buttons/js/buttons.print.min.js"></script>
+<script src="/../css/datatables/datatables-buttons/js/buttons.colVis.min.js"></script>
 <!-- AdminLTE App -->
 <script src="/../js/adminlte.min.js"></script>
 <script src="/../js/sweetalert/sweetalert.min.js"></script>
 <script src="/../js/custom.js"></script>
+<!-- Select2 -->
+<script src="/../css/select2/js/select2.full.min.js"></script>
 @stack('scripts')
  <!-- end modal change password -->
  <script type="text/javascript">

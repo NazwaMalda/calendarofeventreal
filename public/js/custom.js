@@ -51,10 +51,6 @@ $('#modal-btn-save').click(function (event) {
         data = new FormData(form[0]);
     form.find('.text-danger').remove();
 	form.find('.vld').removeClass('border-danger');
-	for (instance in CKEDITOR.instances) 
-	{
-	    CKEDITOR.instances[instance].updateElement();
-	}
 	$.ajax({
         headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
 		url : url,

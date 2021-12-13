@@ -1,4 +1,5 @@
 <style>
+.text-danger2{color:#f44336!important}
 .content-wrapper {
     background-color: white;
 }
@@ -74,7 +75,14 @@
           <!-- Notifications Dropdown Menu -->
           <li class="nav-item dropdown">
             <a class="user-panel-custom" data-toggle="dropdown" href="#">
-              <img src="{{ asset('storage/foto/'. Auth::user()->foto ?? 'user.png') }}" class="img-circle elevation-2" alt="User Image"> &nbsp;Hello, {{ Auth::user()->name }}              
+              @php
+               if(Auth::user()->foto !=''){
+                 $foto = Auth::user()->foto;
+               }else{
+                 $foto = 'user.png';
+               }
+              @endphp
+              <img src="{{ asset('storage/foto/'.$foto) }}" class="img-circle elevation-2" alt="User Image"> &nbsp;Hello, {{ Auth::user()->name }}
             </a>
             <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
               <div class="dropdown-divider"></div>
@@ -108,15 +116,3 @@
         </a>      
         <!-- Sidebar -->
         <div class="sidebar">
-          
-          <!-- SidebarSearch Form -->
-          <!-- <div class="form-inline">
-            <div class="input-group" data-widget="sidebar-search">
-              <input class="form-control form-control-sidebar" type="search" placeholder="Search" aria-label="Search">
-              <div class="input-group-append">
-                <button class="btn btn-sidebar">
-                  <i class="fas fa-search fa-fw"></i>
-                </button>
-              </div>
-            </div>
-          </div> -->
