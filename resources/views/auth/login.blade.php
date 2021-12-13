@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">`
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
         <title>LSPABI</title>
         <meta charset="utf-8">
@@ -24,18 +24,23 @@
                color: red;
                font-weight: bold;
            }
+           .img-fluid {
+            max-width: 100%;
+            height: auto;
+            }
            </style>
     </head>
+    <body>
         <div class="relative flex items-top justify-center min-h-screen bg-gray-100 dark:bg-gray-900 sm:items-center py-0 sm:pt-0">
-                <div class="hidden fixed top-0 right-0 px-6 py-4 sm:block justify-center">
+                <div class="fixed top-0 right-0 px-6 py-4 sm:block justify-center">
                         <a href="{{ url('/') }}" class="mr-auto text-lg text-gray-700 dark:text-gray-500">Home</a>
-                        <a href="{{ route('login') }}" class="ml-4 text-lg text-gray-700 dark:text-gray-500">Log in</a>
+                        <a href="{{ route('login') }}" class="ml-4 text-lg text-gray-700 dark:text-gray-500">Login</a>
                 </div>
             <div class="limiter">        
 		<div class="container-login100">
 			<div class="wrap-login100">
-				<div class="login100-form-title p-l-120">
-					<img src="{{ asset('storage/icons/lspabi.jpeg') }}" alt="">
+				<div class="login100-form-title p-l-100">
+					<img src="{{ asset('storage/icons/lspabi.jpeg') }}" class="img-fluid" alt="">
 				</div>
                 <form class="login100-form validate-form" method="POST" action="{{ route('login') }}">
                     @csrf
@@ -64,7 +69,7 @@
 							</a>
 						</div>
 					</div>
-					<div class="container-login100-form-btn p-l-100">
+					<div class="container-login100-form-btn p-l-100 img-fluid">
 						<button type="submit" class="login100-form-btn">
 							{{ __('Login') }}
 						</button>

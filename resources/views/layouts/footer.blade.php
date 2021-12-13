@@ -109,5 +109,238 @@
 <!-- Select2 -->
 <script src="/../css/select2/js/select2.full.min.js"></script>
 @stack('scripts')
+ <!-- end modal change password -->
+ <script type="text/javascript">
+    var isClickNavBar = false;
+    $("#a_change_password").on("click", function(){
+        event.preventDefault()
+        var me  = $(this),
+            title = me.attr('title'),
+            size  = me.attr('size');
+            $('#modal-title').text(title);
+            $('.modal-dialog').removeClass('modal-full').addClass(size);
+        var form = $('.modal-body form');
+            form.trigger('reset'),
+            form.find('.text-danger').remove(),
+            form.find('.vld').removeClass('border-danger');
+        $('#modal_upload2').modal('show');
+    });
+        $('#submitForm').click(function (event) {
+        event.preventDefault();
+        var form = $('.modal-body form');
+        form.find('.text-danger').remove();
+        form.find('.vld').removeClass('border-danger');
+        
+        var data = new FormData(this.form);
+        
+            $.ajax({
+                headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+                url : '/store_change_password',
+                method : 'POST',
+                data : data,
+                processData: false,
+                contentType: false,
+                success: function (response) {
+                    form.trigger('reset');
+                    $('#modal_upload2').modal('hide');
+                    $('#defaultModal').modal('hide');
+                    swal({html:true, title: "Success!", text: "Password berhasil dirubah! <br><br><b>Anda harus login dengan password yang baru!</b> ", type: "success"},
+                        function(){ 
+                            location.reload();
+                        }
+                    );
+                },
+                error : function (xhr) {
+                    var res = xhr.responseJSON;
+                    if ($.isEmptyObject(res) == false) {
+                        $.each(res.errors, function (key, value) {
+                            $('#' + key)
+                            .closest('.vld')
+                            .addClass('border-danger')
+                            .after('<span class="form-text text-danger">' + value + '</span>')
+                        })
+                    }
+                }
+            })
+        });
+
+        var itemFolderFile = document.getElementsByClassName("item-folder-file");
+        console.log('jml folder ',itemFolderFile.length)
+        for(var i=0; i<itemFolderFile.length;i++){
+            var itemName = itemFolderFile[i].getAttribute('name');
+            console.log('nama item',itemName);
+            var screening = itemName.match(/[.]/g)
+            console.log('screening ',itemName+"-"+screening);
+            screening != null ? itemFolderFile[i].innerHTML ="Ini File" : itemFolderFile[i].innerHTML = "ini Folder"
+        }
+        
+
+        $("#nav-bars").on("click",function(){
+            console.log('nav bar click');
+            var w = document.getElementById('body').offsetWidth;
+            var imgLogo = document.getElementById('img-logo');
+            var txtLogo = document.getElementById('txt-logo');
+            var isShow = imgLogo.style.display;
+            isClickNavBar = !isClickNavBar;
+            console.log('ini width sidebar ',txtLogo.style.display);
+            if(w > 700){
+                if(isShow === 'block' ){
+                    imgLogo.style.display = "none";
+                    txtLogo.style.display = "block";
+                }else{
+                    imgLogo.style.display = "block";
+                    txtLogo.style.display = "none";
+                }
+            }else{
+                imgLogo.style.display = "block";
+                txtLogo.style.display = "none";
+            }
+            console.log('ini width sidebar ',w);
+        });
+
+        function onClickMenu(menu){
+            var x = document.getElementsByName("menu-item");
+            for(var i = 0; i < x.length; i++){
+                if(i === menu-1){
+                    document.getElementById('nav-'+menu).className = "nav-link active";
+                }else{
+                    x[i].className = "nav-link";
+                }
+            }
+        }
+
+        function hoverNav(event){
+            var w = document.getElementById('main-sidebar').offsetWidth;
+            var wBody = document.getElementById('body').offsetWidth;
+            var imgLogo = document.getElementById('img-logo');
+            var txtLogo = document.getElementById('txt-logo');
+            if(wBody > 700){
+                if(event.screenX < 80 ){
+                    imgLogo.style.display = "block";
+                    txtLogo.style.display = "none";
+                }else{
+                    console.log('ini hover clik ',isClickNavBar );
+                    if(isClickNavBar && event.screenX > 80 ){
+                        imgLogo.style.display = "none";
+                        txtLogo.style.display = "block";
+                    }else{
+                        imgLogo.style.display = "block";
+                        txtLogo.style.display = "none";
+                    }
+                    
+                }
+            }else{
+                imgLogo.style.display = "block";
+                txtLogo.style.display = "none";
+            }
+            console.log('ini hover clik ',isClickNavBar );
+            console.log('ini hover ',wBody);
+            console.log('ini hover event ',event.screenX);
+
+            // var isShow = imgLogo.style.display;
+            // console.log('ini width sidebar ',txtLogo.style.display);
+            // if(isShow === 'block' ){
+            //     imgLogo.style.display = "none";
+            //     txtLogo.style.display = "block";
+            // }else{
+            //     imgLogo.style.display = "block";
+            //     txtLogo.style.display = "none";
+            // }
+        }
+
+        $("#a_change_profile").on("click", function(){
+            event.preventDefault()
+            var me  = $(this),
+                title = me.attr('title'),
+                size  = me.attr('size');
+                $('#modal-title').text(title);
+                $('.modal-dialog').removeClass('modal-full').addClass(size);
+            var form = $('.modal-body form');
+                form.trigger('reset'),
+                form.find('.text-danger').remove(),
+                form.find('.vld').removeClass('border-danger');
+            $('#modal_upload3').modal('show');
+        });
+            $('#submitForm2').click(function (event) {
+            event.preventDefault();
+            var form = $('.modal-body form');
+            form.find('.text-danger').remove();
+            form.find('.vld').removeClass('border-danger');
+            
+            var data = new FormData(this.form);
+            var files = $('.dropify')[0].files[0];
+            data.append('file',files);
+                $.ajax({
+                    headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+                    url : '/store_change_profile',
+                    method : 'POST',
+                    data : data,
+                    processData: false,
+                    contentType: false,
+                    success: function (response) {
+                        form.trigger('reset');
+                        $('#modal_upload3').modal('hide');
+                        $('#defaultModal2').modal('hide');
+                        swal({html:true, title: "Success!", text: "Profile berhasil dirubah! ", type: "success"},
+                            function(){ 
+                                location.reload();
+                            }
+                        );
+                    },
+                    error : function (xhr) {
+                        var res = xhr.responseJSON;
+                        if ($.isEmptyObject(res) == false) {
+                            $.each(res.errors, function (key, value) {
+                                $('#' + key)
+                                .closest('.vld')
+                                .addClass('border-danger')
+                                .after('<span class="form-text text-danger">' + value + '</span>')
+                            })
+                        }
+                    }
+                })
+            });
+
+        $(document).ready(function(){
+            // Basic
+            $('.dropify').dropify();
+
+            // Translated
+            $('.dropify-fr').dropify({
+                messages: {
+                    default: 'Glissez-déposez un fichier ici ou cliquez',
+                    replace: 'Glissez-déposez un fichier ou cliquez pour remplacer',
+                    remove:  'Supprimer',
+                    error:   'Désolé, le fichier trop volumineux'
+                }
+            });
+
+            // Used events
+            var drEvent = $('#input-file-events').dropify();
+
+            drEvent.on('dropify.beforeClear', function(event, element){
+                return confirm("Do you really want to delete \"" + element.file.name + "\" ?");
+            });
+
+            drEvent.on('dropify.afterClear', function(event, element){
+                alert('File deleted');
+            });
+
+            drEvent.on('dropify.errors', function(event, element){
+                console.log('Has Errors');
+            });
+
+            var drDestroy = $('#input-file-to-destroy').dropify();
+            drDestroy = drDestroy.data('dropify')
+            $('#toggleDropify').on('click', function(e){
+                e.preventDefault();
+                if (drDestroy.isDropified()) {
+                    drDestroy.destroy();
+                } else {
+                    drDestroy.init();
+                }
+            })
+        });
+  </script>
 </body>
 </html>

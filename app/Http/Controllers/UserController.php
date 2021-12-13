@@ -17,7 +17,7 @@ class UserController extends Controller
         $menus = menus::orderBy('sequence', 'asc')->get();
         $data = array(
             'title'     => 'User',
-            'table'     => 'setting.user',
+            'table'     => 'setting.user.table_user',
             'addroute'  => 'user.create',
             'size_add'  => '',
             'menus'     => $menus,
@@ -30,7 +30,7 @@ class UserController extends Controller
     {
         $value = rules::pluck('name', 'id');
         $model = new User();
-        return view('setting.form_user', compact('model', 'value'));
+        return view('setting.user.form_user', compact('model', 'value'));
     }
 
     public function store(Request $request)
@@ -64,7 +64,7 @@ class UserController extends Controller
     {
         $value = rules::pluck('name', 'id');
         $model = User::findOrfail($id);
-        return view('setting.form_user', compact('model', 'value'));
+        return view('setting.user.form_user', compact('model', 'value'));
     }
 
     public function update(Request $request, $id)
@@ -72,6 +72,7 @@ class UserController extends Controller
         $this->validate($request, [
             'rule'                  => 'required',
             'name'                  => 'required',
+            'jabatan'               => '',
             'email'                 => 'required|string|email|max:255|unique:users,email,' . $id,
             'password'              => '',
             'password_confirmation' => 'same:password'
@@ -84,6 +85,7 @@ class UserController extends Controller
                 'rule'     => $request['rule'],
                 'email'    => $request['email'],
                 'status'   => $request['status'],
+                'jabatan'  => $request['jabatan'],
                 'password' => Hash::make($request['password'])
             ];
         } else {
@@ -91,6 +93,7 @@ class UserController extends Controller
                 'name'   => $request['name'],
                 'rule'   => $request['rule'],
                 'status' => $request['status'],
+                'jabatan'  => $request['jabatan'],
                 'email'  => $request['email']
             ];
         }
@@ -121,7 +124,6 @@ class UserController extends Controller
                     'modal_size'  => '',
                     'modal_edit'  => 'modal-show',
                     'edit_size'   => '',
-                    'url_show'    => route('user.show', $model->id),
                     'url_edit'    => route('user.edit', $model->id),
                     'url_destroy' => route('user.destroy', $model->id)
                 ]);
@@ -140,7 +142,7 @@ class UserController extends Controller
                 return date('d M Y H:m', strtotime($model->updated_at));
             })
             ->addIndexColumn()
-            ->rawColumns(['action', 'status', 'name', 'created_at', 'updated_at'])
+            ->rawColumns(['action', 'status', 'created_at', 'updated_at'])
             ->make(true);
     }
 }

@@ -2,11 +2,21 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Models\Traits\CreateBy;
 use Illuminate\Database\Eloquent\Model;
 
 class menus extends Model
 {
-    // use HasFactory;
+    use CreateBy;
     protected $table = 'menus';
+    protected $fillable = [
+        'name',
+        'destination',
+        'sequence',
+        'icon',
+        'rule',
+        'status',
+        'created_by',
+        'updated_by'
+    ];
 }

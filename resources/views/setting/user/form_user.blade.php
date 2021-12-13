@@ -1,7 +1,6 @@
 {!! Form::model($model, [
 	'route'  => $model->exists ? ['user.update', $model->id] : 'user.store',
-	'method' => $model->exists ? 'PUT' : 'POST',
-    'id'     => 'change-password'
+	'method' => $model->exists ? 'PUT' : 'POST'
 	])
 !!}
 <div class="form-group">

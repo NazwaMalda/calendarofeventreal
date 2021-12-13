@@ -1,6 +1,6 @@
 @extends('layouts.wrapper')
 @section('title')
-  LSPABI || Dashboard
+  LSPABI || {{$title}}
 @endsection
 @section('content')
 <div class="content-wrapper">

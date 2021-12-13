@@ -37,16 +37,6 @@
               {data: 'updated_by', name: 'updated_by'},
               {data: 'action', name: 'action'}
           ],
-          buttons: {            
-              buttons: 
-              [
-                  { extend: 'copyHtml5', className: 'btn btn-light', exportOptions: { columns: ':visible' } },
-                  { extend: 'excelHtml5', className: 'btn btn-light', exportOptions: { columns: ':visible'} },
-                  { extend: 'pdfHtml5', className: 'btn btn-light', exportOptions: { columns: ':visible' } },
-                  { extend: 'colvis', text: '<i class="icon-three-bars"></i>', className: 'btn bg-blue btn-icon dropdown-toggle' }
-              ]
-          }
       });
-  
   </script>
   @endpush
