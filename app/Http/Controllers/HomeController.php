@@ -29,7 +29,8 @@ class HomeController extends Controller
     public function index()
     {
         $menus = menus::orderBy('sequence','asc')->get();
-        return view('home')->with(compact('menus'));
+        $menuSelected = "";
+        return view('home')->with(compact('menus','menuSelected'));
     }
 
     public function store_change_password(Request $request)

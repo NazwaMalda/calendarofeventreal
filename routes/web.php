@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\DirectoryController;
+use App\Http\Controllers\SettingController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -23,6 +24,8 @@ Auth::routes();
 
 Route::get('home', [HomeController::class, 'index'])->name('home');
 Route::get('directory', [DirectoryController::class,'index']);
+Route::get('file', [DirectoryController::class,'showfile']);
+Route::get('settings', [SettingController::class,'index']);
 Route::post('store_change_password', [HomeController::class, 'store_change_password'])->name('store_change_password');
 Route::post('store_change_profile', [HomeController::class, 'store_change_profile'])->name('store_change_profile');
 Route::resource('/setting/user', UserController::class);
