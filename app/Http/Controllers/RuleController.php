@@ -18,7 +18,8 @@ class RuleController extends Controller
             'addroute'  => 'rule.create',
             'size_add'  => '',
             'menus'     => $menus,
-            'modal_add' => 'modal-show'
+            'modal_add' => 'modal-show',
+            'menuSelected'=> 'rule',
         );
         return view('layouts.index', $data);
     }

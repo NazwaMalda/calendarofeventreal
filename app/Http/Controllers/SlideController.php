@@ -19,7 +19,8 @@ class SlideController extends Controller
             'addroute'  => 'slide.create',
             'size_add'  => 'modal-lg',
             'menus'     => $menus,
-            'modal_add' => 'modal-show'
+            'modal_add' => 'modal-show',
+            'menuSelected'=> 'slidehome',
         );
         return view('layouts.index', $data);
     }

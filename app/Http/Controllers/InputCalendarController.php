@@ -16,7 +16,8 @@ class InputCalendarController extends Controller
             'addroute'  => 'input_calendar.create',
             'size_add'  => '',
             'menus'     => $menus,
-            'modal_add' => 'modal-show'
+            'modal_add' => 'modal-show',
+            'menuSelected'=> 'inputcalendar',
         );
         return view('layouts.index', $data);
     }

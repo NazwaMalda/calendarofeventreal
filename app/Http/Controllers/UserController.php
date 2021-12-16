@@ -21,7 +21,8 @@ class UserController extends Controller
             'addroute'  => 'user.create',
             'size_add'  => '',
             'menus'     => $menus,
-            'modal_add' => 'modal-show'
+            'modal_add' => 'modal-show',
+            'menuSelected'=> 'settinguser',
         );
         return view('layouts.index', $data);
     }

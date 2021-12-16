@@ -57,17 +57,19 @@
                 <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>
                 <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2" aria-label="Slide 3"></button>
               </div>
-              <div class="carousel-inner">
+              <div class="carousel-inner" style="padding-top:120px">
                 @foreach ($slide as $item)
-                <div class="carousel-item{{ $item->sequence == 1 ? ' active' : '' }}" style="background-image: url('{{ asset('storage/picture/'.$item->picture) }}')" ></div>
+                <div class="carousel-item{{ $item->sequence == 1 ? ' active' : '' }} col-md-12" style="padding:30px;border:1px;border-color:#000">
+                  <img src="{{ asset('storage/picture/'.$item->picture) }}" style="width:100%;height:100%" />
+                </div>
                 @endforeach
               </div>
               <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
-                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+              <img src="{{ asset('storage/icons/left-arrow.png') }}" style="width:50px;height:100px" class="carousel-control-next-icon" aria-hidden="true"/>
                 <span class="visually-hidden">Previous</span>
               </button>
               <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
-                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <img src="{{ asset('storage/icons/right-arrow.png') }}" style="width:50px;height:100px" class="carousel-control-next-icon" aria-hidden="true"/>
                 <span class="visually-hidden">Next</span>
               </button>
             </div>

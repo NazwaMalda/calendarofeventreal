@@ -15,7 +15,8 @@ class DashboardCalendarController extends Controller
             'table'     => 'setting.calendar.dashboard_calendar',
 
             'menus'     => $menus,
-            'modal_add' => 'modal-show'
+            'modal_add' => 'modal-show',
+            'menuSelected'=> 'dashboardcalendar',
         );
         return view('layouts.index2', $data);
     }
