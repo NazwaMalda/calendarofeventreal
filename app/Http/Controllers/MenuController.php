@@ -19,7 +19,8 @@ class MenuController extends Controller
             'addroute'  => 'menu.create',
             'size_add'  => '',
             'menus'     => $menus,
-            'modal_add' => 'modal-show'
+            'modal_add' => 'modal-show',
+            'menuSelected'=> 'menu',
         );
         return view('layouts.index', $data);
     }

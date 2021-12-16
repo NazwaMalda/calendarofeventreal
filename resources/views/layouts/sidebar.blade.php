@@ -11,7 +11,7 @@
       </li>
       @foreach ($menus as $item)
       <li class="nav-item">
-        <a href="{{ env('APP_URL').$item->destination }}" name="menu-item" id="nav-{{ $item->sequence}}" onclick="onClickMenu('{{ $item->sequence }}')" class="nav-link">
+        <a href="{{ env('APP_URL').$item->destination }}" name="menu-item" id="nav-{{ $item->sequence}}" onclick="onClickMenu('{{ $item->sequence }}')" class="nav-link <?php if(strtolower(str_replace(" ","",$item->name)) == $menuSelected){ echo 'active';} ?>">
           <i class="nav-icon fas {{ $item->icon}}"></i>
           <p>
             {{ $item->name }}
