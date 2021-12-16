@@ -10,6 +10,7 @@ use App\Http\Controllers\MenuController;
 use App\Http\Controllers\RuleController;
 use App\Http\Controllers\SlideController;
 
+use App\Http\Controllers\SettingController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -28,7 +29,6 @@ Route::get('/', function () {
 Auth::routes();
 Route::middleware('auth')->group(function () {
     Route::get('home', [HomeController::class, 'index'])->name('home');
-    Route::get('directory/{slug}', [DirectoryController::class, 'index']);
     Route::post('store_change_password', [HomeController::class, 'store_change_password'])->name('store_change_password');
     Route::post('store_change_profile', [HomeController::class, 'store_change_profile'])->name('store_change_profile');
     Route::resource('/setting/user', UserController::class);
@@ -57,4 +57,6 @@ Route::middleware('auth')->group(function () {
 
         return $response;
     });
-});
+    Route::get('directory', [DirectoryController::class,'index']);
+    Route::get('file', [DirectoryController::class,'showfile']);
+    Route::get('settings', [SettingController::class,'index']);

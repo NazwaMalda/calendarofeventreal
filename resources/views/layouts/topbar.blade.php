@@ -31,6 +31,19 @@
     max-height: 150px;
     width: auto;
 }
+.folder {
+  width:50px;
+  height:50px
+}
+.box-items {
+  border: solid 2px lightblue;
+  padding:5px 20px 5px 5px;
+  z-index: 2;
+  margin-left:-70px;
+  margin-top:-10px;
+  background: #d3d3d3;
+  display: none;
+}
 
 </style>
 <body class="hold-transition sidebar-mini" id="body">
