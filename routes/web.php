@@ -9,7 +9,6 @@ use App\Http\Controllers\InputCalendarController;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\RuleController;
 use App\Http\Controllers\SlideController;
-
 use App\Http\Controllers\SettingController;
 /*
 |--------------------------------------------------------------------------
@@ -60,3 +59,4 @@ Route::middleware('auth')->group(function () {
     Route::get('directory', [DirectoryController::class,'index']);
     Route::get('file', [DirectoryController::class,'showfile']);
     Route::get('settings', [SettingController::class,'index']);
+});
