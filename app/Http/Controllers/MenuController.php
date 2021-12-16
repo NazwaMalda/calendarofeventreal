@@ -74,6 +74,12 @@ class MenuController extends Controller
 
     public function destroy($id)
     {
+        $model1 = menus::findOrFail($id);
+        if ($model1->status != 1) {
+            $id = $id;
+        } else {
+            $id = 0;
+        }
         $model = menus::findOrFail($id);
         $model->delete();
     }

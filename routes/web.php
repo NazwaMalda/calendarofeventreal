@@ -40,7 +40,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/table/slide', [SlideController::class, 'dataTable'])->name('table.slide');
     Route::resource('/setting/input_calendar', InputCalendarController::class);
     Route::get('/table/input_calendar', [InputCalendarController::class, 'dataTable'])->name('table.input_calendar');
-    Route::get('/setting/dashboard_calendar', [DashboardCalendarController::class, 'index'])->name('dashboard_calendar.index');
+    Route::get('/dashboard/calendar', [DashboardCalendarController::class, 'index'])->name('dashboard_calendar.index');
     Route::get('storage/{filename}', function ($filename) {
         $path = storage_path('public/' . $filename);
 
