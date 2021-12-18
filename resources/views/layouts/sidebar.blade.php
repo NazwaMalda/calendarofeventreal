@@ -24,7 +24,7 @@
           <i class="nav-icon fas fa-cog"></i>
           <p>
             Tools
-            <i class="fas fa-angle-left right"></i>
+            <i class="fas fa-angle-right right"></i>
           </p>
         </a>
         <ul class="nav nav-treeview">

@@ -108,6 +108,10 @@
 <script src="{{asset('js/custom.js')}}"></script>
 <!-- Select2 -->
 <script src="{{asset('css/select2/js/select2.full.min.js')}}"></script>
+<!-- multisellect -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-gtEjrD/SeCtmISkJkNUaaKMoLD0//ElJ19smozuHV6z3Iehds+3Ulb9Bn9Plx0x4" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.14.0-beta2/js/bootstrap-select.min.js" integrity="sha512-FHZVRMUW9FsXobt+ONiix6Z0tIkxvQfxtCSirkKc5Sb4TKHmqq1dZa8DphF0XqKb3ldLu/wgMa8mT6uXiLlRlw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
 @stack('scripts')
  <!-- end modal change password -->
  <script type="text/javascript">
@@ -232,6 +236,19 @@
             }
         }
 
+        $(".modal-btn-close").on("click",function(){
+            $('#modal').modal('hide');
+        })
+
+        $("#addFolder").on('click',function(){
+            // document.getElementById('uploadFileDirectory')
+        })
+
+        $("#addFile").on('click',function(){
+            console.log('ini clik add file');
+            document.getElementById('uploadFileDirectory').innerHTML="<div class='form-group'>TExt</div>"
+        })
+
         $("#nav-bars").on("click",function(){
             console.log('nav bar click');
             var w = document.getElementById('body').offsetWidth;
@@ -254,6 +271,10 @@
             }
             console.log('ini width sidebar ',w);
         });
+
+        function refresh(){
+            location.reload();
+        }
 
         function onClickMenu(menu){
             var x = document.getElementsByName("menu-item");
@@ -397,7 +418,7 @@
                 } else {
                     drDestroy.init();
                 }
-            })
+            });
         });
 
         // var isNS = (navigator.appName == "Netscape") ? 1 : 0;

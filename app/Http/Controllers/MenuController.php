@@ -41,8 +41,8 @@ class MenuController extends Controller
             'rule'     => 'required',
             'status'   => 'required'
         ]);
-        $name = 'directory' . '"\"' . $request['name'];
-        $data['destination'] = str_replace('"', '', strtolower($name));
+        $name = 'directory' . '?slug=' . $request['name'];
+        $data['destination'] = strtolower($name);
         return menus::create($data);
     }
 

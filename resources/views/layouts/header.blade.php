@@ -26,4 +26,6 @@
   <link rel="stylesheet" href="{{asset('css/select2-bootstrap4-theme/select2-bootstrap4.min.css')}}">
   <!-- jQuery -->
   <script src="{{asset('js/jquery/jquery.min.js')}}"></script>
+  <!--- multi select -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.1/css/bootstrap.min.css">
 </head>

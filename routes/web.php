@@ -41,22 +41,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('/setting/input_calendar', InputCalendarController::class);
     Route::get('/table/input_calendar', [InputCalendarController::class, 'dataTable'])->name('table.input_calendar');
     Route::get('/dashboard/calendar', [DashboardCalendarController::class, 'index'])->name('dashboard_calendar.index');
-    Route::get('storage/{filename}', function ($filename) {
-        $path = storage_path('public/' . $filename);
-
-        if (!File::exists($path)) {
-            abort(404);
-        }
-
-        $file = File::get($path);
-        $type = File::mimeType($path);
-
-        $response = Response::make($file, 200);
-        $response->header("Content-Type", $type);
-
-        return $response;
-    });
-    Route::get('directory', [DirectoryController::class,'index']);
+    Route::resource('directory', DirectoryController::class);
     Route::get('file', [DirectoryController::class,'showfile']);
     Route::get('settings', [SettingController::class,'index']);
 });
