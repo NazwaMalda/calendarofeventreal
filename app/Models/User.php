@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Models\Traits\CreateBy;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -10,6 +10,7 @@ use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
 {
+    use CreateBy;
     use HasApiTokens, HasFactory, Notifiable;
 
     /**
@@ -21,7 +22,13 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'rule',
         'jabatan',
+        'last_login_at',
+        'last_login_ip',
+        'status',
+        'created_by',
+        'updated_by',
         'foto'
     ];
 

@@ -1,4 +1,5 @@
 <style>
+.text-danger2{color:#f44336!important}
 .content-wrapper {
     background-color: white;
 }
@@ -30,6 +31,19 @@
     max-height: 150px;
     width: auto;
 }
+.folder {
+  width:50px;
+  height:50px
+}
+.box-items {
+  border: solid 2px lightblue;
+  padding:5px 20px 5px 5px;
+  z-index: 2;
+  margin-left:-70px;
+  margin-top:-10px;
+  background: #d3d3d3;
+  display: none;
+}
 
 </style>
 <body class="hold-transition sidebar-mini" id="body">
@@ -42,11 +56,11 @@
             <a class="nav-link" id="nav-bars" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
           </li>
           <li class="nav-item d-none d-sm-inline-block">
-            <a href="index3.html" class="nav-link">Home</a>
+            <a href="{{ url('/home') }}" class="nav-link">Home</a>
           </li>
-          <li class="nav-item d-none d-sm-inline-block">
+          {{-- <li class="nav-item d-none d-sm-inline-block">
             <a href="#" class="nav-link">Contact</a>
-          </li>
+          </li> --}}
         </ul>
         <!-- Right navbar links -->
         <ul class="navbar-nav ml-auto">
@@ -74,7 +88,14 @@
           <!-- Notifications Dropdown Menu -->
           <li class="nav-item dropdown">
             <a class="user-panel-custom" data-toggle="dropdown" href="#">
-              <img src="{{ asset('storage/foto/'. Auth::user()->foto ?? 'user.png') }}" class="img-circle elevation-2" alt="User Image"> &nbsp;Hello, {{ Auth::user()->name }}              
+              @php
+               if(Auth::user()->foto !=''){
+                 $foto = Auth::user()->foto;
+               }else{
+                 $foto = 'user.png';
+               }
+              @endphp
+              <img src="{{ asset('storage/foto/'.$foto) }}" class="img-circle elevation-2" alt="User Image"> &nbsp;Hello, {{ Auth::user()->name }}
             </a>
             <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
               <div class="dropdown-divider"></div>
@@ -108,15 +129,3 @@
         </a>      
         <!-- Sidebar -->
         <div class="sidebar">
-          
-          <!-- SidebarSearch Form -->
-          <!-- <div class="form-inline">
-            <div class="input-group" data-widget="sidebar-search">
-              <input class="form-control form-control-sidebar" type="search" placeholder="Search" aria-label="Search">
-              <div class="input-group-append">
-                <button class="btn btn-sidebar">
-                  <i class="fas fa-search fa-fw"></i>
-                </button>
-              </div>
-            </div>
-          </div> -->

@@ -2,11 +2,16 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Models\Traits\CreateBy;
 use Illuminate\Database\Eloquent\Model;
 
 class rules extends Model
 {
-    // use HasFactory;
+    use CreateBy;
     protected $table = 'rules';
+    protected $fillable = [
+        'name',
+        'created_by',
+        'updated_by'
+    ];
 }

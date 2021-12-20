@@ -84,13 +84,30 @@
     </div>
 </div>
 <!-- REQUIRED SCRIPTS -->
+<!-- jQuery -->
+<script src="{{asset('js/jquery/jquery.min.js')}}"></script>
 <!-- Bootstrap 4 -->
-<script src="/../js/bootstrap/js/bootstrap.bundle.min.js"></script>
-<script src="/../js/dropify/dist/js/dropify.min.js"></script>
+<script src="{{asset('js/bootstrap/js/bootstrap.bundle.min.js')}}"></script>
+<script src="{{asset('js/dropify/dist/js/dropify.min.js')}}"></script>
+<!-- DataTables  & Plugins -->
+<script src="{{asset('css/datatables/datatables/jquery.dataTables.min.js')}}"></script>
+<script src="{{asset('css/datatables/datatables-bs4/js/dataTables.bootstrap4.min.js')}}"></script>
+<script src="{{asset('css/datatables/datatables-responsive/js/dataTables.responsive.min.js')}}"></script>
+<script src="{{asset('css/datatables/datatables-responsive/js/responsive.bootstrap4.min.js')}}"></script>
+<script src="{{asset('css/datatables/datatables-buttons/js/dataTables.buttons.min.js')}}"></script>
+<script src="{{asset('css/datatables/datatables-buttons/js/buttons.bootstrap4.min.js')}}"></script>
+<script src="{{asset('css/datatables/jszip/jszip.min.js')}}"></script>
+<script src="{{asset('css/datatables/pdfmake/pdfmake.min.js')}}"></script>
+<script src="{{asset('css/datatables/pdfmake/vfs_fonts.js')}}"></script>
+<script src="{{asset('css/datatables/datatables-buttons/js/buttons.html5.min.js')}}"></script>
+<script src="{{asset('css/datatables/datatables-buttons/js/buttons.print.min.js')}}"></script>
+<script src="{{asset('css/datatables/datatables-buttons/js/buttons.colVis.min.js')}}"></script>
 <!-- AdminLTE App -->
-<script src="/../js/adminlte.min.js"></script>
-<script src="/../js/sweetalert/sweetalert.min.js"></script>
-<script src="/../js/custom.js"></script>
+<script src="{{asset('js/adminlte.min.js')}}"></script>
+<script src="{{asset('js/sweetalert/sweetalert.min.js')}}"></script>
+<script src="{{asset('js/custom.js')}}"></script>
+<!-- Select2 -->
+<script src="{{asset('css/select2/js/select2.full.min.js')}}"></script>
 @stack('scripts')
  <!-- end modal change password -->
  <script type="text/javascript">
@@ -154,9 +171,66 @@
             console.log('nama item',itemName);
             var screening = itemName.match(/[.]/g)
             console.log('screening ',itemName+"-"+screening);
-            screening != null ? itemFolderFile[i].innerHTML ="Ini File" : itemFolderFile[i].innerHTML = "ini Folder"
+            var icons;
+            var title_icons;
+            console.log(screening);
+            if(screening != null){
+                var formatFile = itemName.split(".");
+                title_icons = "File";
+                switch(formatFile[1]){
+                    case 'pdf':
+                        icons = '{{ asset('storage/icons/pdf.png') }}'
+                    break;
+                    case 'doc':
+                    case 'docx':
+                        icons = '{{ asset('storage/icons/word.png') }}'
+                    break;
+                    case 'txt':
+                        icons = '{{ asset('storage/icons/txt.png') }}'
+                    break;
+                    case 'ppt':
+                    case 'pptx':
+                        icons = '{{ asset('storage/icons/powerpoint.png') }}'
+                    break;
+                    case 'xls':
+                    case 'xlsx':
+                        icons = '{{ asset('storage/icons/excel.png') }}'
+                    break;
+                    case 'jpg':
+                    case 'jpeg':
+                    case 'png':
+                        icons = '{{ asset('storage/icons/photo.png') }}'
+                    break;
+                }
+            }else{
+                icons = '{{ asset('storage/icons/folder.png') }}'
+                title_icons = "Folder";
+            }
+            var currentUrl = window.location.href;
+            var urlOpen = currentUrl+"/"+itemName;
+            itemFolderFile[i].innerHTML ="<div class='row col-md-12' style='margin:20px'>"+
+            "<div onclick='clickProperties(this)' name='"+itemName+"' style='width:200px'><img class='folder' src='"+icons+"' alt='"+title_icons+"' />"+
+                "<p style='white-space: initial;width:200px'>"+itemName+"</p>"+
+            "</div>"+
+            "<div id='box-"+itemName+"' class='box-items'>"+
+                "<div><a href='"+urlOpen+"' style='color:#000'>Open</a></div>"+
+                "<div><a style='color:#000' href='#'>Download</a></div>"+
+            "</div></div>"
         }
         
+        function clickProperties(btn){
+            var atrName = btn.getAttribute('name');
+            var box = document.getElementsByClassName('box-items');
+            console.log('ini jml box-items ',box.length);
+            for(var i=0;i<box.length; i++){
+                var boxId = box[i].getAttribute('id');
+                if(boxId == 'box-'+atrName){
+                    document.getElementById('box-'+atrName).style.display='block';
+                }else{
+                    document.getElementById(boxId).style.display='none';
+                }
+            }
+        }
 
         $("#nav-bars").on("click",function(){
             console.log('nav bar click');
@@ -191,6 +265,7 @@
                 }
             }
         }
+
 
         function hoverNav(event){
             var w = document.getElementById('main-sidebar').offsetWidth;
@@ -324,6 +399,21 @@
                 }
             })
         });
+
+        // var isNS = (navigator.appName == "Netscape") ? 1 : 0;
+        // if(navigator.appName == "Netscape") document.captureEvents(Event.MOUSEDOWN||Event.MOUSEUP);
+        // function mischandler(){
+        // return false;
+        // }
+        // function mousehandler(e){
+        // var myevent = (isNS) ? e : event;
+        // var eventbutton = (isNS) ? myevent.which : myevent.button;
+        // if((eventbutton==2)||(eventbutton==3)) return false;
+        // }
+        // document.oncontextmenu = mischandler;
+        // document.onmousedown = mousehandler;
+        // document.onmouseup = mousehandler;
+
   </script>
 </body>
 </html>
