@@ -172,6 +172,10 @@
         console.log('jml folder ',itemFolderFile.length)
         for(var i=0; i<itemFolderFile.length;i++){
             var itemName = itemFolderFile[i].getAttribute('name');
+            var download = itemFolderFile[i].getAttribute('download');
+            var destroy = itemFolderFile[i].getAttribute('destroy');
+            var edit = itemFolderFile[i].getAttribute('edit');
+            var editRule = itemFolderFile[i].getAttribute('editRule');
             console.log('nama item',itemName);
             var screening = itemName.match(/[.]/g)
             console.log('screening ',itemName+"-"+screening);
@@ -218,7 +222,10 @@
             "</div>"+
             "<div id='box-"+itemName+"' class='box-items'>"+
                 "<div><a href='"+urlOpen+"' style='color:#000'>Open</a></div>"+
-                "<div><a style='color:#000' href='#'>Download</a></div>"+
+                "<div "+download+"><a style='color:#000' href='#'>Download</a></div>"+
+                "<div><a style='color:#000' class='modal-show edit' title='Rename' href='"+edit+"'>Rename</a></div>"+
+                "<div "+editRule+"><a style='color:#000' class='modal-show edit' title='Edit Rule' href='"+edit+"'>Edit Rule</a></div>"+
+                "<div><a style='color:#000' href='"+destroy+"' class='btn-delete' title='Delete'>Delete</a></div>"+
             "</div></div>"
         }
         

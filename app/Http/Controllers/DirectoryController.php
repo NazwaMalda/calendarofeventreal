@@ -8,6 +8,8 @@ use App\Models\folders;
 use App\Models\rules;
 use App\Models\menus;
 use PDF;
+use DB;
+use Validator;
 use Auth;
 
 class DirectoryController extends Controller
@@ -28,30 +30,26 @@ class DirectoryController extends Controller
         $menuSelected = strtolower(explode("/",substr($directory,0,15))[0]);
         $menus = menus::orderBy('sequence','asc')->get();
         $path = storage_path('app/'.$directory);
-        $folders = folders::where('path',$directory)->get();
-        $nameFolder = array();
-        foreach($folders as $itmes){
-            array_push($nameFolder,$itmes->name);
-        }
+        $folders = folders::where('path',$directory)->where('status',1)->orderBy('name','asc')->get();
         $data = array(
             'menus'=> $menus,
             'menuSelected'=>$menuSelected,
             'directory'=>$directory,
-            'addFolder'=>route('directory.create','type=folder&&directory='.$directory),
-            'addFile'=>route('directory.create','type=filde&&directory='.$directory),
+            'addFolder'=>route('directory.create','type=0&&directory='.$directory),
+            'addFile'=>route('directory.create','type=1&&directory='.$directory),
             'modal_add' => 'modal-show',
+            'folders'=>$folders,
         );
         if(realpath($path)){
             if(is_dir($path)){
-                $scanFile = array_intersect(scandir($path),$nameFolder);
-                $data['scanFile'] = $scanFile;
+                $data['isFile'] = false;
                 return view('directory.directory',$data);
             }else{
+                $data['isFile'] = true;
                 return view('directory.file',$data);
             }
-        }else{
-            $data['scanFile'] = [];
         }
+        $data['isFile'] = false;
         return view('directory.directory',$data);
     } 
 
@@ -66,46 +64,105 @@ class DirectoryController extends Controller
 
     public function store(Request $request)
     {
-        $data = $this->validate($request, [
+        $rules = array(
             'name'=> 'required',
             'type'=> 'required',
             'path'=> 'required',
             'rule'=> 'required',
+            'rule_download'=> 'required',
             'descriptions'=>''
-        ]);
-        $data['user_updated'] = Auth::user()->id;
-        $ip = $_SERVER['REMOTE_ADDR'];
-        $data['ip_updated'] = $ip;
-        if($request->type == 0){
-            $destFolder = storage_path('app/'.$request->path.'/'.$request->name);
-            if (!file_exists($destFolder)) {
-                mkdir($destFolder, 0777, true);
-                $isCreate = folders::create($data);
-            }
+        );
+        if($request->type == 1){
+            $rules['fileX'] = 'required|max:2048';
         }
-        
-        return $isCreate;
+        $validation = Validator::make($request->all(),$rules);
+        if($validation->passes()){
+            if($request->hasFile('fileX') && $request->type == 1){
+                $fileX = $request->file('fileX');
+                $name = $request->name.'.'.$fileX->getClientOriginalExtension();
+            }else{
+                $name = $request->name;
+            }
+            $folders = new folders();
+            $folders->name = $name;
+            $folders->type = $request->type;
+            $folders->path = $request->path;
+            $folders->rule = $request->rule;
+            $folders->rule_download = $request->rule_download;
+            $folders->descriptions = $request->descriptions;
+            $folders->user_updated = Auth::user()->id;
+            $folders->ip_updated = $_SERVER['REMOTE_ADDR'];
+            $folders->status = 1;
+            $destFolder = storage_path('app/'.$request->path.'/'.$name);
+            if (!file_exists($destFolder)) {
+                if($request->type == 0){
+                    mkdir($destFolder, 0777, true);
+                }else{
+                    $fileX->storeAS($request->path,$name);
+                }
+                $isCreate = $folders->save();
+            }
+            return $isCreate;
+        }
     }
 
     public function edit($id)
     {
-        // $model = rules::findOrfail($id);
-        // return view('setting.rule.form_rule', compact('model'));
+        $model = folders::where('id',$id)->first();
+        $type = $model->type;
+        $directory = $model->path;
+        $rules = rules::get();
+        return view('directory.form_add_folder',compact('model','type','directory','rules'));
     }
 
     public function update(Request $request, $id)
     {
-        // $data = $this->validate($request, [
-        //     'name'     => 'required'
-        // ]);
-        // $model = rules::findOrfail($id);
-        // $model->update($data);
+        if($request->edit == 'Rename'){
+            $rules = array(
+                'name'=>'required',
+            );
+            $data = [
+                'name'=>$request->name,
+                'descriptions'=>$request->descriptions,
+            ];
+        }else if($request->edit == 'Edit Rule'){
+            $rules = array(
+                'rule'=>'required',
+                'rule_download'=>'required'
+            );
+            $data = [
+                'rule'=>$request->rule,
+                'rule_download'=>$request->rule_download,
+            ];
+        }
+        $valid = Validator::make($request->all(),$rules);
+        if($valid->passes()){
+            $model = folders::findOrFail($id);
+            if($request->edit == 'Rename'){
+                Storage::move($model->path."/".$model->name,$model->path."/".$request->name);
+            }
+            folders::where('id',$id)->update($data);
+        }
     }
 
     public function destroy($id)
     {
-        // $model = rules::findOrFail($id);
-        // $model->delete();
+        $folders = folders::findOrFail($id);
+        $data = [
+            'status'=>0,
+            'user_updated' => Auth::user()->id,
+            'ip_updated' => $_SERVER['REMOTE_ADDR']
+        ];
+        
+        if(!realpath(storage_path('app/deleted') )){
+            Storage::makeDirectory('deleted');
+        }
+        $move = Storage::move($folders->path.'/'.$folders->name,'deleted/'.$folders->path.'/'.$folders->name);
+        if($move){
+            folders::where('id',$folders->id)->update($data);
+            $turunan = folders::where('path','like','%'.$folders->path.'/'.$folders->name.'%')->update($data);
+        }
+        
     }
 
     public function showfile(request $request){

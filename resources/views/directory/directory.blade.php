@@ -10,13 +10,18 @@
     <div class="row">
       <div class="row col-md-12 m-5">
         <?php
-          if(count($scanFile) > 0){
-            foreach($scanFile as $items){ ?>
-              <div class="item-folder-file m-2" name="<?php echo $items ?>"></div>
-            <?php }
-          }else{ ?>
+          if(count($folders) < 1 ){ ?>
             <div class="col-md-12"><h2 style="text-align:center">Dokumen tidak ditemukan</h2></div>
-            <?php
+          <?php
+          }else{ 
+            foreach($folders as $items){ ?>
+             <div class="item-folder-file m-2" <?php if(in_array(Auth::user()->rule,explode(",",$items->rule)) == false){echo "hidden"; }?>
+              name="<?php echo $items->name; ?>" 
+              download="<?php if(in_array(Auth::user()->rule,explode(",",$items->rule_download)) === false){ echo "hidden"; } ?>"
+              destroy="{{ route('directory.destroy', $items->id) }}"
+              edit="{{ route('directory.edit',$items->id) }}"
+              editRule="<?php if(Auth::user()->rule != 1){ echo 'hidden'; } ?>" ></div>
+           <?php }
           }
         ?>
       </div>

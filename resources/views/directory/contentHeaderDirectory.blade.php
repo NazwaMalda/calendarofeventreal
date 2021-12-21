@@ -20,14 +20,14 @@
           ?></h6>
       </div>
       <div class="row col-md-3" style="text-align:right;margin:auto;">
-      <button class="btn btn-primary" type="button" onclick="refresh()" style="margin-right:10px">Refresh</button>
-        <div class="dropdown">
+        <button class="btn btn-primary" type="button" onclick="refresh()" style="margin-right:10px">Refresh</button>
+        <div class="dropdown" <?php if($isFile){ echo "hidden"; } ?>>
           <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
             New <i class="nav-icon fas fa-plus-circle" style="color:blue"></i>
           </button>
           <div style="margin-left:-100px" class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-            <a class="dropdown-item {{$modal_add}}" href={{ $addFolder }} id="addFolder">Folder</a>
-            <a class="dropdown-item {{$modal_add}}" href={{ $addFile }} id="addFile" >File</a>
+            <a class="dropdown-item {{$modal_add}}" title="Tambah Folder Baru" href={{ $addFolder }} id="addFolder">Folder</a>
+            <a class="dropdown-item {{$modal_add}}"  title="Tambah File Baru" href={{ $addFile }} id="addFile" >File</a>
           </div>
         </div>
         
