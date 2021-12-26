@@ -42,6 +42,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/table/input_calendar', [InputCalendarController::class, 'dataTable'])->name('table.input_calendar');
     Route::get('/dashboard/calendar', [DashboardCalendarController::class, 'index'])->name('dashboard_calendar.index');
     Route::resource('directory', DirectoryController::class);
+    Route::get('download', [DirectoryController::class,'getDownload']);
     Route::get('file', [DirectoryController::class,'showfile']);
     Route::get('settings', [SettingController::class,'index']);
 });

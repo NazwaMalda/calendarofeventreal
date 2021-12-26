@@ -10,18 +10,16 @@
 <div class="form-group">
     {!! Html::decode(Form::label('sequence', 'Sequence <span class="text-danger2">*</span>')) !!}
     {!! Form::text('sequence', null, ['class' => 'form-control vld', 'id' => 'sequence', 'placeholder' => 'Sequence']) !!}
-  </div>
-<!-- <div class="form-group">
-  <div class="vld">
-    {!! Html::decode(Form::label('rule', 'Rule <span class="text-danger2">*</span>')) !!}
-    {!! Form::select('rule', $value , null, ['placeholder' => 'Pilih Rule...','class' => 'form-control select2bs4', 'id' => 'rule']) !!}
-  </div>
-</div> -->
-<div class="form-group">
-  <div class="vld">
-    {!! Html::decode(Form::label('rule', 'Rule <span class="text-danger2">*</span>')) !!}
-    {!! Form::select('rule[]', array('L' => 'Large', 'S' => 'Small') , null, ['placeholder' => 'Pilih Rule...','class' => 'form-control select2bs4', 'id' => 'rule', 'multiple'=>'true']) !!}
-  </div>
+</div>
+<div class="form-group" >
+	{!! Html::decode(Form::label('name', 'Rule <span class="text-danger2">*</span>')) !!}
+	<input type="text" name="rule2" value="{{ $ruleText }}" id="ruleMenu2" disabled class="form-control" />
+	<input type="text" name="rule" value="{{$model->rule}}" id="ruleMenu" hidden/>
+	<select class="form-control" id="selectRule3" multiple="multiple" required>
+		@foreach($rules as $items)
+		<option onclick="getSelectValues('selectRule3','ruleMenu2','ruleMenu')" value="{{ $items->id}}" <?php if($items->id == $model->id){ echo "selected=true";} ?>>{{$items->name}}</option>
+		@endforeach
+	</select>
 </div>
 {!! Html::decode(Form::label('icon', 'Icon <span class="text-danger2">*</span>', ['class' => 'd-block'])) !!}
 <div class="vld">
@@ -157,30 +155,3 @@
   {{ Form::label('status2', 'Not Active', ['class' => 'custom-control-label']) }}
 </div>
 {!! Form::close() !!}
-<script>
-  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.1/js/bootstrap.bundle.min.js"></script>
-  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.1/js/bootstrap.bundle.min.js"></script>
-  $(function() {
-    //Initialize Select2 Elements
-    $('.select2bs4').select2({
-      theme: 'bootstrap4'
-    })
-  });
-  $('body').on('click','.store-data',function (e) {
-
-    e.preventDefault();
-
-
-    //Get Text
-
-    var selected = $('.select2bs4').select2("data");
-
-    for (var i = 0; i <= selected.length-1; i++) {
-
-        console.log(selected[i].text);
-
-    }
-
-  });
-
-</script>

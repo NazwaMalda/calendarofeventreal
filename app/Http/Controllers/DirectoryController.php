@@ -133,6 +133,7 @@ class DirectoryController extends Controller
             $data = [
                 'rule'=>$request->rule,
                 'rule_download'=>$request->rule_download,
+                'descriptions'=>$request->descriptions,
             ];
         }
         $valid = Validator::make($request->all(),$rules);
@@ -201,6 +202,40 @@ class DirectoryController extends Controller
                     
                     readfile($filename);
         }
+    }
+
+    public function getDownload(Request $request)
+    {
+        $directory = $request->slug;
+        $format = explode('.',$directory);
+        $filename = storage_path('app/'.$directory);
+        // if(realpath($filename)){
+        //     switch($format[1]){
+        //         case 'pdf':
+        //         case 'txt':
+        //             $headers = array('Content-type: application/pdf');
+        //             break;
+        //         case 'doc':
+        //         case 'docx':
+        //             $header = array('Content-type: application/doc');
+        //             break;
+        //         case 'ppt':
+        //         case 'pptx':
+        //            $headers = array('Content-type: application/ppt');
+        //             break;
+        //         case 'xls':
+        //         case 'xlsx':
+        //             $headers = array('Content-type: application/xls');
+        //             break;
+        //         case 'jpg':
+        //         case 'jpeg':
+        //         case 'png':
+        //             $headers = array('Content-type: application/jpg');
+        //             break;
+        //     };
+        //     return Storage::download($filename);
+        // };
+        return Storage::download($directory);
     }
 
 }

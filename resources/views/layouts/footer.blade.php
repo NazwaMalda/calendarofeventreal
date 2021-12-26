@@ -173,6 +173,14 @@
         for(var i=0; i<itemFolderFile.length;i++){
             var itemName = itemFolderFile[i].getAttribute('name');
             var download = itemFolderFile[i].getAttribute('download');
+            var type = itemFolderFile[i].getAttribute('type');
+            var isDownload;
+            if(type == 1){
+                isDownload = download;
+            }else{
+                isDownload = "hidden";
+            }
+            var url_download = itemFolderFile[i].getAttribute('url_download');
             var destroy = itemFolderFile[i].getAttribute('destroy');
             var edit = itemFolderFile[i].getAttribute('edit');
             var editRule = itemFolderFile[i].getAttribute('editRule');
@@ -222,7 +230,7 @@
             "</div>"+
             "<div id='box-"+itemName+"' class='box-items'>"+
                 "<div><a href='"+urlOpen+"' style='color:#000'>Open</a></div>"+
-                "<div "+download+"><a style='color:#000' href='#'>Download</a></div>"+
+                "<div "+isDownload+"><a style='color:#000' href='"+url_download+"'>Download</a></div>"+
                 "<div><a style='color:#000' class='modal-show edit' title='Rename' href='"+edit+"'>Rename</a></div>"+
                 "<div "+editRule+"><a style='color:#000' class='modal-show edit' title='Edit Rule' href='"+edit+"'>Edit Rule</a></div>"+
                 "<div><a style='color:#000' href='"+destroy+"' class='btn-delete' title='Delete'>Delete</a></div>"+
@@ -244,6 +252,10 @@
         }
 
         $(".modal-btn-close").on("click",function(){
+            $('#modal').modal('hide');
+        })
+
+        $(".close").on("click",function(){
             $('#modal').modal('hide');
         })
 
@@ -283,17 +295,22 @@
             location.reload();
         }
 
-        function onClickMenu(menu){
-            var x = document.getElementsByName("menu-item");
-            for(var i = 0; i < x.length; i++){
-                if(i === menu-1){
-                    document.getElementById('nav-'+menu).className = "nav-link active";
-                }else{
-                    x[i].className = "nav-link";
+        function onClickMenu(menu,haveAccess){
+            // alert(haveAccess)
+            if(haveAccess == 1){
+                var x = document.getElementsByName("menu-item");
+                for(var i = 0; i < x.length; i++){
+                    if(i === menu-1){
+                        document.getElementById('nav-'+menu).className = "nav-link active";
+                    }else{
+                        x[i].className = "nav-link";
+                    }
                 }
+            }else{
+                swal("Info!", "Anda tidak memiliki akses untuk menu ini!", "success");
             }
+            
         }
-
 
         function hoverNav(event){
             var w = document.getElementById('main-sidebar').offsetWidth;
@@ -427,6 +444,51 @@
                 }
             });
         });
+
+        function getSelectValues(idSelect,idText,idValue) {
+            var select = document.getElementById(idSelect);
+            var options = select && select.options;
+            var opt;
+            var rule2 = document.getElementById(idText);
+            var rule = document.getElementById(idValue);
+            var ruleValue = [];
+            var ruleText = [];
+            if(rule.value.length === 1){
+                ruleValue = [rule.value];
+            }else if(rule.value.length > 1){
+                ruleValue = rule.value.split(',');
+            }else{
+                ruleValue = [];
+            }
+            ruleText = rule2.value.length === 1 ? [rule2.value] : rule2.value.split(',');
+            // alert(ruleValue);
+            for (var i=0, iLen=options.length; i<iLen; i++) {
+                opt = options[i];
+                if (opt.selected && ruleValue.includes(opt.value) === false ) {
+                    opt.style.backgroundColor='rgb(100, 149, 237)';
+                    if(ruleValue.length < 1){
+                        ruleText = [opt.text]
+                    }else{
+                        ruleText.push(opt.text);
+                    }
+                    ruleValue.push(opt.value);
+                }else if(opt.selected && ruleValue.includes(opt.value) === true){
+                    opt.style.backgroundColor='';
+                    for(var x = 0; x < ruleValue.length; x++){
+                        if(ruleValue[x] === opt.value){
+                            ruleValue.splice(x,1);
+                        }
+                    }
+                    for(var x = 0; x < ruleText.length; x++){
+                        if(ruleText[x] === opt.text){
+                            ruleText.splice(x,1);
+                        }
+                    }
+                }
+            }
+            rule2.value= ruleText;
+            rule.value= ruleValue;
+        }
 
         // var isNS = (navigator.appName == "Netscape") ? 1 : 0;
         // if(navigator.appName == "Netscape") document.captureEvents(Event.MOUSEDOWN||Event.MOUSEUP);

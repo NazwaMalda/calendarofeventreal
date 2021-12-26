@@ -47,39 +47,25 @@
 {!! Form::close() !!}
 <script>
 	var titleForm = document.getElementById('modal-title');
-	console.log('test ',titleForm);
+	console.log('test ',titleForm.innerHTML);
 	document.getElementById('edit-folder').value = titleForm.innerHTML;
 	var ruleGroup =document.getElementsByClassName('rule-group');
 	var renameGroup =document.getElementsByClassName('rename-group');
 	if(titleForm.innerHTML == 'Rename'){
-		ruleGroup.style.display = 'none';
-		renameGroup.style.display = 'block';
-	}else{
-		ruleGroup.style.display = 'block';
-		renameGroup.style.display = 'none';
-	}
-	function getSelectValues(idSelect,idText,idValue) {
-		var select = document.getElementById(idSelect);
-		var options = select && select.options;
-		var opt;
-		var rule2 = document.getElementById(idText);
-		var rule = document.getElementById(idValue);
-		var ruleValue = rule.value.length == 0 ? [] : rule.value.split(',');
-		var ruleText = rule2.value.length == 0 ? [] : rule2.value.split(',');
-		
-		for (var i=0, iLen=options.length; i<iLen; i++) {
-			opt = options[i];
-			if (opt.selected && opt.style.backgroundColor != 'rgb(100, 149, 237)' ) {
-				opt.style.backgroundColor='rgb(100, 149, 237)';
-				ruleValue.push(opt.value);
-				ruleText.push(opt.text);
-			}else if(opt.selected && opt.style.backgroundColor == 'rgb(100, 149, 237)'){
-				opt.style.backgroundColor='';
-				ruleValue.splice(opt.value,1);
-				ruleText.splice(opt.text,1);
-			}
+		console.log('ok sip');
+		for(var i=0;i< ruleGroup.length; i++){
+			ruleGroup[i].style.display = 'none';
 		}
-		rule2.value= ruleText;
-		rule.value= ruleValue;
+		for(var i=0; i< renameGroup.length; i++){
+			renameGroup[i].style.display = 'block';
+		}
+	}else{
+		for(var i=0;i< ruleGroup.length; i++){
+			ruleGroup[i].style.display = 'block';
+		}
+		for(var i=0; i< renameGroup.length; i++){
+			renameGroup[i].style.display = 'none';
+		}
 	}
+	
 </script>

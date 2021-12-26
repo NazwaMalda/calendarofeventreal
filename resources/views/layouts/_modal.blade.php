@@ -3,7 +3,7 @@
       <div class="modal-content">
         <div class="modal-header bg-primary" id="modal-header">
           <h4 class="modal-title" id="modal-title"></h4>
-          <button type="button" class="close modal-btn-close" data-dismiss="modal">&times;</button>
+          <button type="button" class="close" data-dismiss="modal">&times;</button>
         </div>
         <div class="modal-body" id="modal-body"></div>
         <div class="modal-footer" id="modal-footer">

@@ -17,7 +17,9 @@
             foreach($folders as $items){ ?>
              <div class="item-folder-file m-2" <?php if(in_array(Auth::user()->rule,explode(",",$items->rule)) == false){echo "hidden"; }?>
               name="<?php echo $items->name; ?>" 
+              type="<?php echo $items->type ?>"
               download="<?php if(in_array(Auth::user()->rule,explode(",",$items->rule_download)) === false){ echo "hidden"; } ?>"
+              url_download="<?php echo url('/download?slug='.$directory.'/'.$items->name); ?>"
               destroy="{{ route('directory.destroy', $items->id) }}"
               edit="{{ route('directory.edit',$items->id) }}"
               editRule="<?php if(Auth::user()->rule != 1){ echo 'hidden'; } ?>" ></div>

@@ -27,9 +27,10 @@ class MenuController extends Controller
 
     public function create()
     {
-        $value = rules::pluck('name', 'id');
+        $rules = rules::get();
         $model = new menus();
-        return view('setting.menu.form_menu', compact('model', 'value'));
+        $ruleText = "";
+        return view('setting.menu.form_menu', compact('model', 'rules','ruleText'));
     }
 
     public function store(Request $request)
@@ -54,9 +55,16 @@ class MenuController extends Controller
 
     public function edit($id)
     {
-        $value = rules::pluck('name', 'id');
-        $model = menus::findOrfail($id);
-        return view('setting.menu.form_menu', compact('model', 'value'));
+        $rules = rules::get();
+        $model = menus::where('id',$id)->first();
+        $ruleOfMenu = explode(",",$model->rule);
+        $ruleModel = array();
+        for($i = 0; $i < count($ruleOfMenu); $i++){
+            $ruleItem = rules::select('name','id')->where('id',$ruleOfMenu[$i])->first();
+            array_push($ruleModel,$ruleItem->name);
+        }
+        $ruleText = implode(",",$ruleModel);
+        return view('setting.menu.form_menu', compact('model', 'rules','ruleText'));
     }
 
     public function update(Request $request, $id)
