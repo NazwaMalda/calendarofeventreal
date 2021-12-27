@@ -7,7 +7,7 @@
         </div>
         <div class="modal-body" id="modal-body"></div>
         <div class="modal-footer" id="modal-footer">
-          <button type="button" class="btn btn-danger" data-dismiss="modal"> Close</button>
+          <button type="button" class="btn btn-danger modal-btn-close" data-dismiss="modal"> Close</button>
           <button type="submit" class="btn bg-primary" id="modal-btn-save"></button>
         </div>
       </div>

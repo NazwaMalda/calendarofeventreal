@@ -11,7 +11,8 @@
       </li>
       @foreach ($menus as $item)
       <li class="nav-item">
-        <a href="{{ env('APP_URL').$item->destination }}" name="menu-item" id="nav-{{ $item->sequence}}" onclick="onClickMenu('{{ $item->sequence }}')" class="nav-link <?php if(strtolower(str_replace(" ","",$item->name)) == $menuSelected){ echo 'active';} ?>">
+        <a href="<?php if(in_array(Auth::user()->rule,explode(',',$item->rule))){ echo env('APP_URL').$item->destination;}else{ echo '#';} ?>" name="menu-item" id="nav-{{ $item->sequence}}" 
+        onclick="onClickMenu('{{ $item->sequence }}','<?php if(in_array(Auth::user()->rule,explode(',',$item->rule))){ echo '1';}else{ echo '0'; } ?>')" class="nav-link <?php if(strtolower(str_replace(" ","",$item->name)) == $menuSelected){ echo 'active';} ?>">
           <i class="nav-icon fas {{ $item->icon}}"></i>
           <p>
             {{ $item->name }}
@@ -19,12 +20,12 @@
         </a>
       </li>
       @endforeach
-      <li class="nav-item{{ request()->segment(1) == 'setting' ? ' menu-open' : '' }}">
+      <li <?php if(Auth::user()->rule != 1){ echo 'hidden';} ?> class="nav-item{{ request()->segment(1) == 'setting' ? ' menu-open' : '' }}">
         <a href="#" class="nav-link{{ request()->segment(1) == 'setting' ? ' active' : '' }}">
           <i class="nav-icon fas fa-cog"></i>
           <p>
             Tools
-            <i class="fas fa-angle-left right"></i>
+            <i class="fas fa-angle-right right"></i>
           </p>
         </a>
         <ul class="nav nav-treeview">
