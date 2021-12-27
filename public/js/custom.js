@@ -5,6 +5,7 @@ $('body').on('click', '.modal-show', function (event) {
 	    url = me.attr('href'),
 	    title = me.attr('title'),
         size  = me.attr('size');
+    
     $('#modal-title').text(title);
     $('.modal-dialog').removeClass('modal-full').addClass(size);
 	$('#modal-btn-save').removeClass('d-none').text(me.hasClass('edit') ? 'Update' : 'Create');

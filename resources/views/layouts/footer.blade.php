@@ -84,6 +84,8 @@
     </div>
 </div>
 <!-- REQUIRED SCRIPTS -->
+<!-- date-range-picker -->
+<script src="{{asset('css/daterangepicker/daterangepicker.js')}}"></script>
 <!-- jQuery -->
 <script src="{{asset('js/jquery/jquery.min.js')}}"></script>
 <!-- Bootstrap 4 -->
@@ -102,12 +104,14 @@
 <script src="{{asset('css/datatables/datatables-buttons/js/buttons.html5.min.js')}}"></script>
 <script src="{{asset('css/datatables/datatables-buttons/js/buttons.print.min.js')}}"></script>
 <script src="{{asset('css/datatables/datatables-buttons/js/buttons.colVis.min.js')}}"></script>
+
 <!-- AdminLTE App -->
 <script src="{{asset('js/adminlte.min.js')}}"></script>
 <script src="{{asset('js/sweetalert/sweetalert.min.js')}}"></script>
 <script src="{{asset('js/custom.js')}}"></script>
 <!-- Select2 -->
 <script src="{{asset('css/select2/js/select2.full.min.js')}}"></script>
+<script src="https://code.jquery.com/ui/1.13.0/jquery-ui.js"></script>
 @stack('scripts')
  <!-- end modal change password -->
  <script type="text/javascript">
