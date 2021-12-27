@@ -27,9 +27,10 @@ class MenuController extends Controller
 
     public function create()
     {
-        $value = rules::pluck('name', 'id');
+        $rules = rules::get();
         $model = new menus();
-        return view('setting.menu.form_menu', compact('model', 'value'));
+        $ruleText = "";
+        return view('setting.menu.form_menu', compact('model', 'rules','ruleText'));
     }
 
     public function store(Request $request)
@@ -41,8 +42,12 @@ class MenuController extends Controller
             'rule'     => 'required',
             'status'   => 'required'
         ]);
-        $name = 'directory' . '"\"' . $request['name'];
-        $data['destination'] = str_replace('"', '', strtolower($name));
+        $name = 'directory' . '?slug=' . $request['name'];
+        $data['destination'] = strtolower($name);
+        $path = storage_path('app/'.$request['name']);
+        if (!file_exists($path)) {
+            mkdir($path, 0777, true);
+        }
         return menus::create($data);
     }
 
@@ -54,9 +59,16 @@ class MenuController extends Controller
 
     public function edit($id)
     {
-        $value = rules::pluck('name', 'id');
-        $model = menus::findOrfail($id);
-        return view('setting.menu.form_menu', compact('model', 'value'));
+        $rules = rules::get();
+        $model = menus::where('id',$id)->first();
+        $ruleOfMenu = explode(",",$model->rule);
+        $ruleModel = array();
+        for($i = 0; $i < count($ruleOfMenu); $i++){
+            $ruleItem = rules::select('name','id')->where('id',$ruleOfMenu[$i])->first();
+            array_push($ruleModel,$ruleItem->name);
+        }
+        $ruleText = implode(",",$ruleModel);
+        return view('setting.menu.form_menu', compact('model', 'rules','ruleText'));
     }
 
     public function update(Request $request, $id)

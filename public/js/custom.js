@@ -65,6 +65,7 @@ $('#modal-btn-save').click(function (event) {
 			$('#modal').modal('hide');
 			$('#datatable').DataTable().ajax.reload();
 			swal("Success!", "Data saved successfully!", "success")
+            location.reload()
 		},
 		error : function (xhr) {
 			var res = xhr.responseJSON;
@@ -109,7 +110,8 @@ $('body').on('click', '.btn-delete', function (event) {
                 },
                 success: function (response) {
                     $('#datatable').DataTable().ajax.reload();
-                    swal("Deleted!", "Data deleted successfully!", "success")
+                    swal("Deleted!", "Data deleted successfully!", "success");
+                    location.reload()
                 },
                 error: function (xhr) {
                 	swal("Can Not Delete this data ", "The data is already in other data!", "error")

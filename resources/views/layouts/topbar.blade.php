@@ -39,7 +39,7 @@
   border: solid 2px lightblue;
   padding:5px 20px 5px 5px;
   z-index: 2;
-  margin-left:-70px;
+  margin-left:-170px;
   margin-top:-10px;
   background: #d3d3d3;
   display: none;
