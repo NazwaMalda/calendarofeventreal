@@ -84,6 +84,8 @@
     </div>
 </div>
 <!-- REQUIRED SCRIPTS -->
+<!-- date-range-picker -->
+<script src="{{asset('css/daterangepicker/daterangepicker.js')}}"></script>
 <!-- jQuery -->
 <script src="{{asset('js/jquery/jquery.min.js')}}"></script>
 <!-- Bootstrap 4 -->
@@ -102,16 +104,17 @@
 <script src="{{asset('css/datatables/datatables-buttons/js/buttons.html5.min.js')}}"></script>
 <script src="{{asset('css/datatables/datatables-buttons/js/buttons.print.min.js')}}"></script>
 <script src="{{asset('css/datatables/datatables-buttons/js/buttons.colVis.min.js')}}"></script>
+
 <!-- AdminLTE App -->
 <script src="{{asset('js/adminlte.min.js')}}"></script>
 <script src="{{asset('js/sweetalert/sweetalert.min.js')}}"></script>
 <script src="{{asset('js/custom.js')}}"></script>
 <!-- Select2 -->
 <script src="{{asset('css/select2/js/select2.full.min.js')}}"></script>
+<script src="https://code.jquery.com/ui/1.13.0/jquery-ui.js"></script>
 <!-- multisellect -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-gtEjrD/SeCtmISkJkNUaaKMoLD0//ElJ19smozuHV6z3Iehds+3Ulb9Bn9Plx0x4" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.14.0-beta2/js/bootstrap-select.min.js" integrity="sha512-FHZVRMUW9FsXobt+ONiix6Z0tIkxvQfxtCSirkKc5Sb4TKHmqq1dZa8DphF0XqKb3ldLu/wgMa8mT6uXiLlRlw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-
 @stack('scripts')
  <!-- end modal change password -->
  <script type="text/javascript">

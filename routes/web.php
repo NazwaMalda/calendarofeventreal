@@ -38,6 +38,23 @@ Route::middleware('auth')->group(function () {
     Route::get('/table/rule', [RuleController::class, 'dataTable'])->name('table.rule');
     Route::resource('/setting/slide', SlideController::class);
     Route::get('/table/slide', [SlideController::class, 'dataTable'])->name('table.slide');
+    Route::resource('/dashboard/calendar', DashboardCalendarController::class);
+    Route::get('/table/calendar', [DashboardCalendarController::class, 'dataTable'])->name('table.calendar');
+    Route::get('storage/{filename}', function ($filename) {
+        $path = storage_path('public/' . $filename);
+
+        if (!File::exists($path)) {
+            abort(404);
+        }
+
+        $file = File::get($path);
+        $type = File::mimeType($path);
+
+        $response = Response::make($file, 200);
+        $response->header("Content-Type", $type);
+
+        return $response;
+    });
     Route::resource('/setting/input_calendar', InputCalendarController::class);
     Route::get('/table/input_calendar', [InputCalendarController::class, 'dataTable'])->name('table.input_calendar');
     Route::get('/dashboard/calendar', [DashboardCalendarController::class, 'index'])->name('dashboard_calendar.index');
