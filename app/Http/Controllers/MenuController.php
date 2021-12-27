@@ -44,6 +44,10 @@ class MenuController extends Controller
         ]);
         $name = 'directory' . '?slug=' . $request['name'];
         $data['destination'] = strtolower($name);
+        $path = storage_path('app/'.$request['name']);
+        if (!file_exists($path)) {
+            mkdir($path, 0777, true);
+        }
         return menus::create($data);
     }
 

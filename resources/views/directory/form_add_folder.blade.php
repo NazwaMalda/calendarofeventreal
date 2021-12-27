@@ -13,7 +13,7 @@
 </div>
 <div class="form-group rule-group" >
 	{!! Html::decode(Form::label('name', 'Rule of Open <span class="text-danger2">*</span>')) !!}
-	<input type="text" name="rule2" id="ruleFolder2" disabled class="form-control" />
+	<input type="text" name="rule2" value="{{ $ruleText }}" id="ruleFolder2" disabled class="form-control" />
 	<input type="text" value="{{$model->rule}}" name="rule" id="ruleFolder" hidden />
 	<input type="text" name="path" value="{{ $directory }}" hidden />
 	<select class="form-control" id="selectRule" multiple="multiple" required>
@@ -26,7 +26,7 @@
 </div>
 <div class="form-group rule-group" >
 	{!! Html::decode(Form::label('name', 'Rule of Download <span class="text-danger2">*</span>')) !!}
-	<input type="text" name="rule_download2" id="rule_download2" disabled class="form-control" />
+	<input type="text" name="rule_download2" value="{{ $ruleDownloadText }}" id="rule_download2" disabled class="form-control" />
 	<input type="text" value="{{$model->rule_download}}" name="rule_download" id="rule_download" hidden />
 	<select class="form-control" id="selectRule2" multiple="multiple" required>
 		@foreach($rules as $items)

@@ -59,7 +59,9 @@ class DirectoryController extends Controller
         $type = $request->type;
         $directory = $request->directory;
         $rules = rules::get();
-        return view('directory.form_add_folder',compact('model','type','directory','rules'));
+        $ruleText = "";
+        $ruleDownloadText = "";
+        return view('directory.form_add_folder',compact('model','type','directory','rules','ruleText','ruleDownloadText'));
     }
 
     public function store(Request $request)
@@ -112,7 +114,24 @@ class DirectoryController extends Controller
         $type = $model->type;
         $directory = $model->path;
         $rules = rules::get();
-        return view('directory.form_add_folder',compact('model','type','directory','rules'));
+        $ruleOpen = explode(",",$model->rule);
+        $ruleModel = array();
+        for($i = 0; $i < count($ruleOpen); $i++){
+            $ruleItem = rules::select('name','id')->where('id',$ruleOpen[$i])->first();
+            array_push($ruleModel,$ruleItem->name);
+        }
+        $ruleText = implode(",",$ruleModel);
+
+        $ruleDownload = explode(",",$model->rule_download);
+        $ruleDownloadModel = array();
+        if($model->rule_download != null){
+            for($i = 0; $i < count($ruleDownload); $i++){
+                $ruleItem2 = rules::select('name','id')->where('id',$ruleDownload[$i])->first();
+                array_push($ruleDownloadModel,$ruleItem2->name);
+            }
+        }
+        $ruleDownloadText = implode(",",$ruleDownloadModel);
+        return view('directory.form_add_folder',compact('model','type','directory','rules','ruleText','ruleDownloadText'));
     }
 
     public function update(Request $request, $id)
