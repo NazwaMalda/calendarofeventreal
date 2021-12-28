@@ -28,7 +28,7 @@ class DirectoryController extends Controller
     public function index(request $request){
         $directory = $request->slug;
         $menuSelected = strtolower(explode("/",substr($directory,0,15))[0]);
-        $menus = menus::orderBy('sequence','asc')->get();
+        $menus = menus::orderBy('sequence', 'asc')->where('status',1)->get();
         $path = storage_path('app/'.$directory);
         $folders = folders::where('path',$directory)->where('status',1)->orderBy('name','asc')->get();
         $data = array(

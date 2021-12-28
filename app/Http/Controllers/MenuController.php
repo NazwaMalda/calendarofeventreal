@@ -12,7 +12,7 @@ class MenuController extends Controller
 {
     public function index()
     {
-        $menus = menus::orderBy('sequence', 'asc')->get();
+        $menus = menus::orderBy('sequence', 'asc')->where('status',1)->get();
         $data = array(
             'title'     => 'Menu',
             'table'     => 'setting.menu.table_menu',

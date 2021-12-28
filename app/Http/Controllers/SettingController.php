@@ -12,7 +12,7 @@ class SettingController extends Controller
     }
 
     public function index(request $request){
-        $menus = menus::orderBy('sequence','asc')->get();
+        $menus = menus::orderBy('sequence', 'asc')->where('status',1)->get();
         $menuSelected="settings";
         return view('setting')->with(compact('menus','menuSelected'));
     }    

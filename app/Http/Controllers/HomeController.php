@@ -28,7 +28,7 @@ class HomeController extends Controller
      */
     public function index()
     {
-        $menus = menus::orderBy('sequence','asc')->get();
+        $menus = menus::orderBy('sequence', 'asc')->where('status',1)->get();
         $menuSelected = "";
         return view('home')->with(compact('menus','menuSelected'));
     }

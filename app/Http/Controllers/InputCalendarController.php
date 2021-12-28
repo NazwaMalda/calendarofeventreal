@@ -9,7 +9,7 @@ class InputCalendarController extends Controller
 {
     public function index()
     {
-        $menus = menus::orderBy('sequence', 'asc')->get();
+        $menus = menus::orderBy('sequence', 'asc')->where('status',1)->get();
         $data = array(
             'title'     => 'Input Calendar',
             'table'     => 'setting.calendar.table_calendar',

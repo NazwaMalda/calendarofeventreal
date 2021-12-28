@@ -11,7 +11,7 @@ class RuleController extends Controller
 {
     public function index()
     {
-        $menus = menus::orderBy('sequence', 'asc')->get();
+        $menus = menus::orderBy('sequence', 'asc')->where('status',1)->get();
         $data = array(
             'title'     => 'Rule',
             'table'     => 'setting.rule.table_rule',
