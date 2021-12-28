@@ -59,12 +59,19 @@
 		for(var i=0; i< renameGroup.length; i++){
 			renameGroup[i].style.display = 'block';
 		}
-	}else{
+	}else if(titleForm.innerHTML == 'Edit Rule'){
 		for(var i=0;i< ruleGroup.length; i++){
 			ruleGroup[i].style.display = 'block';
 		}
 		for(var i=0; i< renameGroup.length; i++){
 			renameGroup[i].style.display = 'none';
+		}
+	}else{
+		for(var i=0;i< ruleGroup.length; i++){
+			ruleGroup[i].style.display = 'block';
+		}
+		for(var i=0; i< renameGroup.length; i++){
+			renameGroup[i].style.display = 'block';
 		}
 	}
 	
